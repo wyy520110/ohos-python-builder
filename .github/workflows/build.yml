@@ -83,12 +83,12 @@ jobs:
           echo "CHOST=aarch64-linux-gnu" >> $GITHUB_ENV
           echo "BUILD_PYTHON=$(which python3)" >> $GITHUB_ENV
 
-      # === PRIORITY: Python first (fail fast) ===
-      - name: Build Python
-        id: python
-        run: sudo -E bash scripts/build_python.sh
-
-      # === Already succeeded - will auto-skip from artifact ===
+      # === [2026-12-03] DEPS FIRST, PYTHON LAST ===
+      # Previously Python was built FIRST ("fail fast") which meant configure's
+      # --with-openssl=/opt/deps check ran BEFORE openssl existed -> _ssl module
+      # never entered the build config -> tarball shipped without _ssl (device:
+      # "unknown url type: https"). Now all deps build first; python configure
+      # sees /opt/deps/lib/libssl.so and enables _ssl/_hashlib.
       - name: Build sqlite
         id: sqlite
         continue-on-error: true
@@ -144,6 +144,11 @@ jobs:
         continue-on-error: true
         run: sudo -E bash scripts/build_gdbm.sh
 
+      # === Python LAST: deps (incl. openssl) are in /opt/deps when configure runs ===
+      - name: Build Python
+        id: python
+        run: sudo -E bash scripts/build_python.sh
+
       # === Upload deps artifact (always, even if some failed) ===
       - name: Pack deps for artifact
         if: always()
@@ -182,6 +187,10 @@ jobs:
           echo "=== Deps check ==="
           ls -la /opt/deps/lib/*.so* 2>/dev/null || echo "No deps libs"
           ls -la /opt/python-3.14.6-ohos-arm64/bin/python3* 2>/dev/null || echo "No python binary"
+          echo ""
+          echo "=== _ssl module check ==="
+          ls -la /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_ssl* 2>/dev/null || echo "MISSING _ssl module!"
+          ls -la /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_hashlib* 2>/dev/null || echo "MISSING _hashlib module!"
 
       # === Package if Python binary exists ===
       - name: Package
