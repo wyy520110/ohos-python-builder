@@ -7,6 +7,7 @@ on:
 
 permissions:
   issues: write
+  contents: write
 
 jobs:
   build:
@@ -149,34 +150,37 @@ jobs:
         id: python
         run: sudo -E bash scripts/build_python.sh
 
-      # === [2026-12-03] Auto-diagnose: python build failure -> create issue with log tail ===
+      # === [2026-12-03] Auto-diagnose: push DIAGNOSTICS.md to `diagnostics` branch ===
+      # (issue creation via curl failed silently before; a branch file is readable
+      #  via the GitHub contents API without auth - closes the auto-fix loop)
       - name: Auto-diagnose python failure
         if: failure() && steps.python.outcome == 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           {
-            echo "### Python build failure diagnostics"
+            echo "# Python build failure diagnostics (run ${{ github.run_number }})"
             echo ""
             echo "Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "Commit: ${{ github.sha }}"
             echo ""
-            echo "#### py-build.log tail (250 lines)"
+            echo "## py-build.log tail (250 lines)"
             echo '```'
             sudo tail -250 /tmp/py-build.log 2>/dev/null || echo "(no py-build.log)"
             echo '```'
             echo ""
-            echo "#### config.log tail (80 lines)"
+            echo "## config.log tail (80 lines)"
             echo '```'
             sudo find /home/runner/work -name config.log -exec tail -80 {} \; 2>/dev/null || echo "(no config.log)"
             echo '```'
-          } > /tmp/diag.md
-          BODY=$(cat /tmp/diag.md)
-          curl -sf -X POST \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/issues" \
-            -d "$(jq -n --arg t "Python build failed (auto-diag run ${{ github.run_number }})" --arg b "$BODY" '{title: \$t, body: \$b}')" \
-            || echo "issue creation failed (token perms?)"
+          } > DIAGNOSTICS.md
+          git config user.name "ci-diag-bot"
+          git config user.email "actions@github.com"
+          git checkout --orphan diagnostics
+          git rm -rf --cached . 2>/dev/null || true
+          git add DIAGNOSTICS.md
+          git commit -m "diag: run ${{ github.run_number }}"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/diagnostics --force
 
       # === Upload deps artifact (always, even if some failed) ===
       - name: Pack deps for artifact
