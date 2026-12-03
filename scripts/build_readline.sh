@@ -19,7 +19,8 @@ if [ ! -d readline-8.3 ]; then
 fi
 
 cd readline-8.3
-./configure --host=aarch64-linux-gnu --build=x86_64-linux-gnu --prefix=$DEPS_DIR \
+# [2026-12-03] Explicit cross CC/AR (see build_gdbm.sh note)
+./configure --host=aarch64-linux-gnu --build=x86_64-linux-gnu --prefix=$DEPS_DIR CC="$CC" CXX="$CXX" AR="$AR" RANLIB="$RANLIB" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" \
     --with-curses
 make -j$(nproc)
 make install

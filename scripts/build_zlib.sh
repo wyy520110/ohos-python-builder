@@ -19,7 +19,10 @@ if [ ! -d zlib-1.3.1 ]; then
 fi
 
 cd zlib-1.3.1
-./configure --prefix=$DEPS_DIR
+# [2026-12-03] Explicit cross CC/AR + --host: bare ./configure used host gcc
+# -> x64 libz.so -> "ld.lld: error: libz.so is incompatible with aarch64linux"
+# when linking python extension modules (run 104-106 diagnostics).
+./configure --prefix=$DEPS_DIR --host=aarch64-linux-gnu --build=x86_64-linux-gnu CC="$CC" CXX="$CXX" AR="$AR" RANLIB="$RANLIB" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
 make -j$(nproc)
 make install
 

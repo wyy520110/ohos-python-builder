@@ -19,7 +19,9 @@ if [ ! -d gdbm-1.26 ]; then
 fi
 
 cd gdbm-1.26
-./configure --host=aarch64-linux-gnu --build=x86_64-linux-gnu --prefix=$DEPS_DIR \
+# [2026-12-03] Explicit cross CC/AR: --host alone makes autotools look for
+# aarch64-linux-gnu-gcc (absent) and silently fall back to host gcc -> x64 libs.
+./configure --host=aarch64-linux-gnu --build=x86_64-linux-gnu --prefix=$DEPS_DIR CC="$CC" CXX="$CXX" AR="$AR" RANLIB="$RANLIB" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" \
     --enable-libgdbm-compat
 make -j$(nproc)
 make install
