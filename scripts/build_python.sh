@@ -25,6 +25,15 @@ fi
 
 cd Python-3.14.6
 
+# [2026-12-03] Remove lzma/zstd headers+libs BEFORE configure: every detection
+# path (ac_cv_header cache vars, Setup.stdlib sed, configure probes) failed to
+# disable _lzma on Python 3.14 (runs 113-114 still compiled and failed linking
+# against the x64 liblzma). Physically removing the files is the only reliable
+# way - configure cannot detect what does not exist.
+rm -f $DEPS_DIR/include/lzma.h $DEPS_DIR/include/zstd.h
+rm -f $DEPS_DIR/lib/liblzma* $DEPS_DIR/lib/libzstd*
+echo "=== lzma/zstd removed from deps ==="
+
 # Force aarch64-linux-musl platform triplet (reuse musl pip packages)
 sed -i 's|PLATFORM_TRIPLET="${PLATFORM_TRIPLET#PLATFORM_TRIPLET=}"|PLATFORM_TRIPLET="aarch64-linux-musl"|g' configure
 sed -i 's|MULTIARCH=$($CC --print-multiarch 2>/dev/null)|MULTIARCH="aarch64-linux-musl"|g' configure
@@ -34,9 +43,6 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
 
 # Configure with cross-compiling support
 # [2026-12-03] -I$DEPS_DIR/include in CFLAGS (configure drops CPPFLAGS from module rules)
-# [2026-12-03] Disable _lzma/_zstd via configure cache vars: sed on Setup.stdlib
-# does NOT work (module enablement goes through configure detection, run 113
-# still compiled _lzma and failed linking against the x64 liblzma).
 ./configure \
     --build=x86_64-linux-gnu \
     --host=aarch64-linux-gnu \
@@ -50,8 +56,6 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     ac_cv_file__dev_ptmx=yes \
     ac_cv_file__dev_ptc=no \
     ac_cv_buggy_getaddrinfo=no \
-    ac_cv_header_lzma_h=no \
-    ac_cv_header_zstd_h=no \
     LDFLAGS="-L$DEPS_DIR/lib -Wl,-rpath,'\$\$ORIGIN/../lib' -Wl,-rpath,'\$\$ORIGIN/../../../lib'" \
     CC=/bin/clang \
     CXX=/bin/clang++ \
@@ -62,8 +66,6 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
 
 echo "=== configure openssl detection ==="
 grep -E "openssl|ssl" config.log | head -30 || true
-echo "=== _lzma/_zstd disabled check ==="
-grep -E "lzma|zstd" config.log | head -10 || true
 
 # Patch _localemodule.c: provide gettext stubs (libintl not available)
 cat > /tmp/gettext_stubs.h << 'EOF'
