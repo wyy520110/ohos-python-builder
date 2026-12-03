@@ -34,6 +34,9 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
 
 # Configure with cross-compiling support
 # [2026-12-03] -I$DEPS_DIR/include in CFLAGS (configure drops CPPFLAGS from module rules)
+# [2026-12-03] Disable _lzma/_zstd via configure cache vars: sed on Setup.stdlib
+# does NOT work (module enablement goes through configure detection, run 113
+# still compiled _lzma and failed linking against the x64 liblzma).
 ./configure \
     --build=x86_64-linux-gnu \
     --host=aarch64-linux-gnu \
@@ -47,6 +50,8 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     ac_cv_file__dev_ptmx=yes \
     ac_cv_file__dev_ptc=no \
     ac_cv_buggy_getaddrinfo=no \
+    ac_cv_header_lzma_h=no \
+    ac_cv_header_zstd_h=no \
     LDFLAGS="-L$DEPS_DIR/lib -Wl,-rpath,'\$\$ORIGIN/../lib' -Wl,-rpath,'\$\$ORIGIN/../../../lib'" \
     CC=/bin/clang \
     CXX=/bin/clang++ \
@@ -54,6 +59,11 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     RANLIB=/bin/llvm-ranlib \
     LD=/bin/ld.lld \
     CFLAGS="$CFLAGS -DNO_GETTEXT -I$DEPS_DIR/include"
+
+echo "=== configure openssl detection ==="
+grep -E "openssl|ssl" config.log | head -30 || true
+echo "=== _lzma/_zstd disabled check ==="
+grep -E "lzma|zstd" config.log | head -10 || true
 
 # Patch _localemodule.c: provide gettext stubs (libintl not available)
 cat > /tmp/gettext_stubs.h << 'EOF'
@@ -70,16 +80,6 @@ static inline char *bind_textdomain_codeset(const char *d, const char *c) { retu
 #endif
 EOF
 sed -i '1i\#include "/tmp/gettext_stubs.h"' Modules/_localemodule.c
-
-# [2026-12-03] Unconditionally disable non-essential modules with fragile
-# cross deps: _lzma (libtool cross quirk produces x64 liblzma even when
-# configure detects aarch64 - run 112), _zstd. gzip/bzip2 remain fully
-# functional for tarfile; none of these are used by the CLIs.
-# _ctypes stays enabled (libffi builds correctly).
-echo "=== Disabling _lzma and _zstd (non-essential, fragile cross deps) ==="
-sed -i 's|^_lzma _lzma/|##_lzma _lzma/|' Modules/Setup.stdlib 2>/dev/null || true
-sed -i 's| _lzma _lzma/| ##_lzma _lzma/|' Modules/Setup.stdlib 2>/dev/null || true
-sed -i 's|^_zstd _zstd/|##_zstd _zstd/|' Modules/Setup.stdlib 2>/dev/null || true
 
 # Fix ffi: find ffi.h (libffi installs to libdir/include)
 FFI_INC=$(find $DEPS_DIR -name "ffi.h" -printf "%h\n" 2>/dev/null | head -1)
