@@ -1,7 +1,7 @@
-# Python build failure diagnostics (run 113)
+# Python build failure diagnostics (run 114)
 
-Run: https://github.com/wyy520110/ohos-python-builder/actions/runs/47074085861
-Commit: df4c188591dc0c0921ae90b28c9586cd0474b621
+Run: https://github.com/wyy520110/ohos-python-builder/actions/runs/47075902681
+Commit: 0a0ce87ee5c996ed5caba8722d809c2d2046f088
 
 ## py-build.log tail (250 lines)
 ```
@@ -25,13 +25,13 @@ Commit: df4c188591dc0c0921ae90b28c9586cd0474b621
 /usr/bin/python3 ./Programs/_freeze_module.py __phello__.ham.eggs ./Lib/__phello__/ham/eggs.py Python/frozen_modules/__phello__.ham.eggs.h
 /usr/bin/python3 ./Programs/_freeze_module.py __phello__.spam ./Lib/__phello__/spam.py Python/frozen_modules/__phello__.spam.h
 /usr/bin/python3 ./Programs/_freeze_module.py frozen_only ./Tools/freeze/flag.py Python/frozen_modules/frozen_only.h
+/usr/bin/install -c -m 644 ./Tools/gdb/libpython.py python-gdb.py
 _PYTHON_PROJECT_BASE=/home/runner/work/ohos-python-builder/ohos-python-builder/deps/Python-3.14.6 _PYTHON_HOST_PLATFORM=linux-aarch64 PYTHONPATH=./Lib _PYTHON_SYSCONFIGDATA_NAME=_sysconfigdata__linux_aarch64-linux-musl _PYTHON_SYSCONFIGDATA_PATH= /usr/bin/python3 -S -m sysconfig --generate-posix-vars ;\
 if test $? -ne 0 ; then \
 	echo "generate-posix-vars failed" ; \
 	rm -f ./pybuilddir.txt ; \
 	exit 1 ; \
 fi
-/usr/bin/install -c -m 644 ./Tools/gdb/libpython.py python-gdb.py
 /bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Programs/_testembed.o ./Programs/_testembed.c
 sed -e "s,/usr/bin/env python3,/opt/python-3.14.6-ohos-arm64/bin/python3.14," < ./Tools/scripts/idle3 > build/scripts-3.14/idle3.14
 sed -e "s,/usr/bin/env python3,/opt/python-3.14.6-ohos-arm64/bin/python3.14," < ./Tools/scripts/pydoc3 > build/scripts-3.14/pydoc3.14
