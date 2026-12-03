@@ -33,11 +33,7 @@ sed -i '/def system():/a\    return "Linux"' Lib/platform.py
 echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
 
 # Configure with cross-compiling support
-# [2026-12-03] -I$DEPS_DIR/include goes into CFLAGS (not CPPFLAGS): configure
-# absorbs CPPFLAGS without emitting it into the module compile rules, so
-# extension modules (e.g. _lzma including <lzma.h>) failed with headers
-# sitting right there in /opt/deps/include (run 108 diagnostics). CFLAGS is
-# always propagated to every compile command.
+# [2026-12-03] -I$DEPS_DIR/include in CFLAGS (configure drops CPPFLAGS from module rules)
 ./configure \
     --build=x86_64-linux-gnu \
     --host=aarch64-linux-gnu \
@@ -51,16 +47,13 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     ac_cv_file__dev_ptmx=yes \
     ac_cv_file__dev_ptc=no \
     ac_cv_buggy_getaddrinfo=no \
-    LDFLAGS="-L$DEPS_DIR/lib -I$DEPS_DIR/include -Wl,-rpath,'\$\$ORIGIN/../lib' -Wl,-rpath,'\$\$ORIGIN/../../../lib'" \
+    LDFLAGS="-L$DEPS_DIR/lib -Wl,-rpath,'\$\$ORIGIN/../lib' -Wl,-rpath,'\$\$ORIGIN/../../../lib'" \
     CC=/bin/clang \
     CXX=/bin/clang++ \
     AR=/bin/llvm-ar \
     RANLIB=/bin/llvm-ranlib \
     LD=/bin/ld.lld \
     CFLAGS="$CFLAGS -DNO_GETTEXT -I$DEPS_DIR/include"
-
-echo "=== configure openssl detection ==="
-grep -E "openssl|ssl" config.log | head -30 || true
 
 # Patch _localemodule.c: provide gettext stubs (libintl not available)
 cat > /tmp/gettext_stubs.h << 'EOF'
@@ -78,21 +71,15 @@ static inline char *bind_textdomain_codeset(const char *d, const char *c) { retu
 EOF
 sed -i '1i\#include "/tmp/gettext_stubs.h"' Modules/_localemodule.c
 
-# Disable optional stdlib modules whose headers are missing (non-essential for CLI use)
-if [ ! -f $DEPS_DIR/include/zstd.h ]; then
-    echo "=== zstd.h not found, disabling _zstd module ==="
-    sed -i 's|_zstd _zstd/|##_zstd _zstd/|' Modules/Setup.stdlib 2>/dev/null || true
-fi
-if [ ! -f $DEPS_DIR/include/lzma.h ]; then
-    echo "=== lzma.h not found, disabling _lzma module ==="
-    sed -i 's|^_lzma _lzma/|##_lzma _lzma/|' Modules/Setup.stdlib 2>/dev/null || true
-    sed -i 's| _lzma _lzma/| ##_lzma _lzma/|' Modules/Setup.stdlib 2>/dev/null || true
-fi
-if [ ! -f $DEPS_DIR/include/ffi.h ]; then
-    echo "=== ffi.h not found, disabling _ctypes module ==="
-    sed -i 's|_ctypes|##_ctypes|g' Modules/Setup.stdlib 2>/dev/null || true
-    sed -i '/_ctypes/d' Makefile 2>/dev/null || true
-fi
+# [2026-12-03] Unconditionally disable non-essential modules with fragile
+# cross deps: _lzma (libtool cross quirk produces x64 liblzma even when
+# configure detects aarch64 - run 112), _zstd. gzip/bzip2 remain fully
+# functional for tarfile; none of these are used by the CLIs.
+# _ctypes stays enabled (libffi builds correctly).
+echo "=== Disabling _lzma and _zstd (non-essential, fragile cross deps) ==="
+sed -i 's|^_lzma _lzma/|##_lzma _lzma/|' Modules/Setup.stdlib 2>/dev/null || true
+sed -i 's| _lzma _lzma/| ##_lzma _lzma/|' Modules/Setup.stdlib 2>/dev/null || true
+sed -i 's|^_zstd _zstd/|##_zstd _zstd/|' Modules/Setup.stdlib 2>/dev/null || true
 
 # Fix ffi: find ffi.h (libffi installs to libdir/include)
 FFI_INC=$(find $DEPS_DIR -name "ffi.h" -printf "%h\n" 2>/dev/null | head -1)
@@ -100,6 +87,10 @@ if [ -n "$FFI_INC" ]; then
     echo "=== Found ffi.h in $FFI_INC, creating symlink ==="
     ln -sf $FFI_INC/ffi.h ./Include/ffi.h
     ln -sf $FFI_INC/ffitarget.h ./Include/ffitarget.h 2>/dev/null || true
+else
+    echo "=== ffi.h not found, disabling _ctypes module ==="
+    sed -i 's|_ctypes|##_ctypes|g' Modules/Setup.stdlib 2>/dev/null || true
+    sed -i '/_ctypes/d' Makefile 2>/dev/null || true
 fi
 
 # Disable checksharedmods (fails in cross compile)
