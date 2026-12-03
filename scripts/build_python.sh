@@ -2,8 +2,7 @@
 # Build CPython 3.14.6 for OHOS ARM64
 set -ex
 
-# [2026-12-03] Tee full build output to /tmp/py-build.log for failure diagnostics
-# (the workflow's auto-diagnose step tails this file into a GitHub issue).
+# Tee full build output for failure diagnostics (workflow pushes to diagnostics branch)
 exec > >(tee /tmp/py-build.log) 2>&1
 
 DEPS_DIR=/opt/deps
@@ -74,10 +73,28 @@ static inline char *bind_textdomain_codeset(const char *d, const char *c) { retu
 EOF
 sed -i '1i\#include "/tmp/gettext_stubs.h"' Modules/_localemodule.c
 
-# Fix zstd: disable _zstd module if zstd.h not found
+# Disable optional stdlib modules whose headers are missing.
+# (Purge removes stale .so libs but headers from a previous install may
+#  vanish with them -> make must not try to compile those modules.
+#  All of these are non-essential for the CLI use case.)
 if [ ! -f $DEPS_DIR/include/zstd.h ]; then
     echo "=== zstd.h not found, disabling _zstd module ==="
     sed -i 's|_zstd _zstd/|##_zstd _zstd/|' Modules/Setup.stdlib 2>/dev/null || true
+fi
+if [ ! -f $DEPS_DIR/include/lzma.h ]; then
+    echo "=== lzma.h not found, disabling _lzma module ==="
+    sed -i 's|^_lzma _lzma/|##_lzma _lzma/|' Modules/Setup.stdlib 2>/dev/null || true
+    sed -i 's| _lzma _lzma/| ##_lzma _lzma/|' Modules/Setup.stdlib 2>/dev/null || true
+fi
+if [ ! -f $DEPS_DIR/include/ffi.h ]; then
+    echo "=== ffi.h not found, disabling _ctypes module ==="
+    sed -i 's|_ctypes|##_ctypes|g' Modules/Setup.stdlib 2>/dev/null || true
+    sed -i '/_ctypes/d' Makefile 2>/dev/null || true
+fi
+if [ ! -f $DEPS_DIR/include/ncurses/ncurses.h ] && [ ! -f $DEPS_DIR/include/ncurses.h ]; then
+    echo "=== ncurses.h not found, disabling _curses modules ==="
+    sed -i 's|^_curses |##_curses |' Modules/Setup.stdlib 2>/dev/null || true
+    sed -i 's|^_curses_panel |##_curses_panel |' Modules/Setup.stdlib 2>/dev/null || true
 fi
 
 # Fix ffi: find ffi.h (libffi installs to libdir/include)
@@ -86,12 +103,6 @@ if [ -n "$FFI_INC" ]; then
     echo "=== Found ffi.h in $FFI_INC, creating symlink ==="
     ln -sf $FFI_INC/ffi.h ./Include/ffi.h
     ln -sf $FFI_INC/ffitarget.h ./Include/ffitarget.h 2>/dev/null || true
-else
-    echo "=== ffi.h not found, disabling _ctypes module ==="
-    # Disable in Setup.stdlib
-    sed -i 's|_ctypes|##_ctypes|g' Modules/Setup.stdlib 2>/dev/null || true
-    # Also remove from Makefile
-    sed -i '/_ctypes/d' Makefile 2>/dev/null || true
 fi
 
 # Disable checksharedmods (fails in cross compile)
