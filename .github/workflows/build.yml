@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths-ignore:
+      - 'diagnostics/**'
 
 permissions:
   issues: write
@@ -150,13 +152,13 @@ jobs:
         id: python
         run: sudo -E bash scripts/build_python.sh
 
-      # === Auto-diagnose via gh CLI (reliable: MCP can read issues) ===
+      # === Auto-diagnose: commit diagnostics/LAST.md to main (paths-ignore prevents re-trigger) ===
       - name: Auto-diagnose python failure
         if: failure() && steps.python.outcome == 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CI: ''
         run: |
+          mkdir -p diagnostics
           {
             echo "# Python build failure diagnostics (run ${{ github.run_number }})"
             echo ""
@@ -171,15 +173,13 @@ jobs:
             echo "## config.log tail (80 lines)"
             echo '```'
             sudo find /home/runner/work -name config.log -exec tail -80 {} \; 2>/dev/null || echo "(no config.log)"
-            echo '```"
-          } > /tmp/diag.md
-          gh issue create \
-            --title "Python build failed (auto-diag run ${{ github.run_number }})" \
-            --body-file /tmp/diag.md \
-            --label "build-diag" 2>/dev/null || \
-          gh issue create \
-            --title "Python build failed (auto-diag run ${{ github.run_number }})" \
-            --body-file /tmp/diag.md
+            echo '```'
+          } > diagnostics/LAST.md
+          git config user.name "ci-diag-bot"
+          git config user.email "actions@github.com"
+          git add diagnostics/LAST.md
+n          git commit -m "diag: run ${{ github.run_number }} (paths-ignored, no re-trigger)"
+          git push origin HEAD:main
 
       - name: Pack deps for artifact
         if: always()
