@@ -24,10 +24,17 @@ fi
 
 cd Python-3.14.6
 
-# Optional compression modules are disabled because their dependency artifacts
-# are not required by the CLI and may be stale across incremental runs.
-rm -f $DEPS_DIR/include/lzma.h $DEPS_DIR/include/zstd.h
-rm -f $DEPS_DIR/lib/liblzma* $DEPS_DIR/lib/libzstd*
+FFI_INC=$(find $DEPS_DIR -name "ffi.h" -printf "%h\n" 2>/dev/null | head -1)
+{
+    printf '%s\n' '*disabled*' _lzma _zstd
+    if [ -z "$FFI_INC" ]; then
+        printf '%s\n' _ctypes _ctypes_test
+    fi
+} > Modules/Setup.local
+if [ -n "$FFI_INC" ]; then
+    ln -sf "$FFI_INC/ffi.h" ./Include/ffi.h
+    ln -sf "$FFI_INC/ffitarget.h" ./Include/ffitarget.h
+fi
 
 sed -i 's|PLATFORM_TRIPLET="${PLATFORM_TRIPLET#PLATFORM_TRIPLET=}"|PLATFORM_TRIPLET="aarch64-linux-musl"|g' configure
 sed -i 's|MULTIARCH=$($CC --print-multiarch 2>/dev/null)|MULTIARCH="aarch64-linux-musl"|g' configure
@@ -56,6 +63,14 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     LD=/bin/ld.lld \
     CFLAGS="$CFLAGS -DNO_GETTEXT -I$DEPS_DIR/include"
 
+for mod in ssl hashlib; do
+    if ! grep -qx "py_cv_module__${mod}=yes" config.log; then
+        grep -Ei 'ssl|crypto|error:' config.log | tail -60 || true
+        echo "ERROR: required Python extension _$mod was not enabled" >&2
+        exit 1
+    fi
+done
+
 cat > /tmp/gettext_stubs.h << 'EOF'
 #ifndef GETTEXT_STUBS_H
 #define GETTEXT_STUBS_H
@@ -71,26 +86,13 @@ static inline char *bind_textdomain_codeset(const char *d, const char *c) { retu
 EOF
 sed -i '1i\#include "/tmp/gettext_stubs.h"' Modules/_localemodule.c
 
-FFI_INC=$(find $DEPS_DIR -name "ffi.h" -printf "%h\n" 2>/dev/null | head -1)
-if [ -n "$FFI_INC" ]; then
-    ln -sf $FFI_INC/ffi.h ./Include/ffi.h
-    ln -sf $FFI_INC/ffitarget.h ./Include/ffitarget.h 2>/dev/null || true
-else
-    sed -i 's|_ctypes|##_ctypes|g' Modules/Setup.stdlib 2>/dev/null || true
-    sed -i '/_ctypes/d' Makefile 2>/dev/null || true
-fi
-
+sed -i 's/checksharedmods:/checksharedmods_disabled:/' Makefile.pre
 sed -i 's/checksharedmods:/checksharedmods_disabled:/' Makefile
-# Escape the slash in the Makefile path pattern; the previous expression
-# itself was invalid sed syntax and stopped the build before make.
-sed -i '/_lzmamodule/d' Makefile
-sed -i '/Modules\/_lzma\.cpython/d' Makefile
-sed -i '/_zstdmodule/d' Makefile
-sed -i '/Modules\/_zstd\.cpython/d' Makefile
 
 make -j$(nproc)
 make install
 cp /opt/deps/lib/*.so* $PREFIX/lib/ 2>/dev/null || true
 
+ls -la $PREFIX/lib/python3.14/lib-dynload/_ssl*.so
+ls -la $PREFIX/lib/python3.14/lib-dynload/_hashlib*.so
 echo "=== Python build complete ==="
-ls -la $PREFIX/lib/python3.14/lib-dynload/_ssl* $PREFIX/lib/python3.14/lib-dynload/_hashlib* 2>/dev/null || echo "WARNING: _ssl/_hashlib missing"
