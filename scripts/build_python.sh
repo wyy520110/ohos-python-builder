@@ -25,11 +25,8 @@ fi
 
 cd Python-3.14.6
 
-# [2026-12-03] Remove lzma/zstd headers+libs BEFORE configure: every detection
-# path (ac_cv_header cache vars, Setup.stdlib sed, configure probes) failed to
-# disable _lzma on Python 3.14 (runs 113-114 still compiled and failed linking
-# against the x64 liblzma). Physically removing the files is the only reliable
-# way - configure cannot detect what does not exist.
+# [2026-12-03] Remove lzma/zstd headers+libs BEFORE configure (detection cannot
+# find what does not exist).
 rm -f $DEPS_DIR/include/lzma.h $DEPS_DIR/include/zstd.h
 rm -f $DEPS_DIR/lib/liblzma* $DEPS_DIR/lib/libzstd*
 echo "=== lzma/zstd removed from deps ==="
@@ -97,6 +94,14 @@ fi
 
 # Disable checksharedmods (fails in cross compile)
 sed -i 's/checksharedmods:/checksharedmods_disabled:/' Makefile
+
+# [2026-12-03] Remove _lzma/_zstd targets from the Makefile AFTER configure.
+# Python 3.14 hardcodes these module targets in the generated Makefile (they
+# are NOT gated by configure detection - runs 113-115 proved every disable
+# path wrong). Deleting the recipes is the only reliable removal.
+sed -i '/_lzmamodule/d; /Modules/_lzma\.cpython/d' Makefile
+sed -i '/_zstdmodule/d; /Modules/_zstd\.cpython/d' Makefile 2>/dev/null || true
+echo "=== _lzma/_zstd Makefile targets removed ==="
 
 make -j$(nproc)
 make install
