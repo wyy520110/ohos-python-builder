@@ -75,6 +75,10 @@ jobs:
           echo 'exec /opt/ohos-sdk/linux/native/llvm/bin/llvm-strip "$@"' | sudo tee -a /bin/strip
           sudo chmod 0755 /bin/strip
 
+      # === [2026-12-03] Purge non-aarch64 libs from stale artifact ===
+      - name: Purge incompatible deps libs
+        run: sudo -E bash scripts/purge_incompatible_libs.sh
+
       - name: Set environment
         run: |
           echo "CFLAGS=-fPIC -std=gnu11 -D__aarch64__ -D__ARM_ARCH=8 -D__ARM_ARCH_8A__" >> $GITHUB_ENV
@@ -151,8 +155,6 @@ jobs:
         run: sudo -E bash scripts/build_python.sh
 
       # === [2026-12-03] Auto-diagnose: push DIAGNOSTICS.md to `diagnostics` branch ===
-      # (issue creation via curl failed silently before; a branch file is readable
-      #  via the GitHub contents API without auth - closes the auto-fix loop)
       - name: Auto-diagnose python failure
         if: failure() && steps.python.outcome == 'failure'
         env:
