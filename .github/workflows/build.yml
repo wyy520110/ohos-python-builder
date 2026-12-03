@@ -22,7 +22,6 @@ jobs:
         with:
           python-version: '3.14'
 
-      # === Download previous deps artifact (if exists) ===
       - name: Download previous deps
         continue-on-error: true
         uses: actions/download-artifact@v4
@@ -75,7 +74,6 @@ jobs:
           echo 'exec /opt/ohos-sdk/linux/native/llvm/bin/llvm-strip "$@"' | sudo tee -a /bin/strip
           sudo chmod 0755 /bin/strip
 
-      # === [2026-12-03] Purge non-aarch64 libs from stale artifact ===
       - name: Purge incompatible deps libs
         run: sudo -E bash scripts/purge_incompatible_libs.sh
 
@@ -93,7 +91,6 @@ jobs:
           echo "CHOST=aarch64-linux-gnu" >> $GITHUB_ENV
           echo "BUILD_PYTHON=$(which python3)" >> $GITHUB_ENV
 
-      # === [2026-12-03] DEPS FIRST, PYTHON LAST ===
       - name: Build sqlite
         id: sqlite
         continue-on-error: true
@@ -149,16 +146,16 @@ jobs:
         continue-on-error: true
         run: sudo -E bash scripts/build_gdbm.sh
 
-      # === Python LAST: deps (incl. openssl) are in /opt/deps when configure runs ===
       - name: Build Python
         id: python
         run: sudo -E bash scripts/build_python.sh
 
-      # === [2026-12-03] Auto-diagnose: push DIAGNOSTICS.md to `diagnostics` branch ===
+      # === Auto-diagnose via gh CLI (reliable: MCP can read issues) ===
       - name: Auto-diagnose python failure
         if: failure() && steps.python.outcome == 'failure'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CI: ''
         run: |
           {
             echo "# Python build failure diagnostics (run ${{ github.run_number }})"
@@ -174,17 +171,16 @@ jobs:
             echo "## config.log tail (80 lines)"
             echo '```'
             sudo find /home/runner/work -name config.log -exec tail -80 {} \; 2>/dev/null || echo "(no config.log)"
-            echo '```'
-          } > DIAGNOSTICS.md
-          git config user.name "ci-diag-bot"
-          git config user.email "actions@github.com"
-          git checkout --orphan diagnostics
-          git rm -rf --cached . 2>/dev/null || true
-          git add DIAGNOSTICS.md
-          git commit -m "diag: run ${{ github.run_number }}"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/diagnostics --force
+            echo '```"
+          } > /tmp/diag.md
+          gh issue create \
+            --title "Python build failed (auto-diag run ${{ github.run_number }})" \
+            --body-file /tmp/diag.md \
+            --label "build-diag" 2>/dev/null || \
+          gh issue create \
+            --title "Python build failed (auto-diag run ${{ github.run_number }})" \
+            --body-file /tmp/diag.md
 
-      # === Upload deps artifact (always, even if some failed) ===
       - name: Pack deps for artifact
         if: always()
         run: |
@@ -201,7 +197,6 @@ jobs:
           path: /tmp/deps.tar.gz
           retention-days: 30
 
-      # === Check results ===
       - name: Check results
         if: always()
         run: |
@@ -227,7 +222,6 @@ jobs:
           ls -la /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_ssl* 2>/dev/null || echo "MISSING _ssl module!"
           ls -la /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_hashlib* 2>/dev/null || echo "MISSING _hashlib module!"
 
-      # === Package if Python binary exists ===
       - name: Package
         if: always()
         run: |
