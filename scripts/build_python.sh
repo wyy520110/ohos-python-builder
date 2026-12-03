@@ -33,6 +33,11 @@ sed -i '/def system():/a\    return "Linux"' Lib/platform.py
 echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
 
 # Configure with cross-compiling support
+# [2026-12-03] -I$DEPS_DIR/include goes into CFLAGS (not CPPFLAGS): configure
+# absorbs CPPFLAGS without emitting it into the module compile rules, so
+# extension modules (e.g. _lzma including <lzma.h>) failed with headers
+# sitting right there in /opt/deps/include (run 108 diagnostics). CFLAGS is
+# always propagated to every compile command.
 ./configure \
     --build=x86_64-linux-gnu \
     --host=aarch64-linux-gnu \
@@ -46,13 +51,13 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     ac_cv_file__dev_ptmx=yes \
     ac_cv_file__dev_ptc=no \
     ac_cv_buggy_getaddrinfo=no \
-    LDFLAGS="-L$DEPS_DIR/lib -Wl,-rpath,'\$\$ORIGIN/../lib' -Wl,-rpath,'\$\$ORIGIN/../../../lib'" \
+    LDFLAGS="-L$DEPS_DIR/lib -I$DEPS_DIR/include -Wl,-rpath,'\$\$ORIGIN/../lib' -Wl,-rpath,'\$\$ORIGIN/../../../lib'" \
     CC=/bin/clang \
     CXX=/bin/clang++ \
     AR=/bin/llvm-ar \
     RANLIB=/bin/llvm-ranlib \
     LD=/bin/ld.lld \
-    CFLAGS="$CFLAGS -DNO_GETTEXT"
+    CFLAGS="$CFLAGS -DNO_GETTEXT -I$DEPS_DIR/include"
 
 echo "=== configure openssl detection ==="
 grep -E "openssl|ssl" config.log | head -30 || true
@@ -73,10 +78,7 @@ static inline char *bind_textdomain_codeset(const char *d, const char *c) { retu
 EOF
 sed -i '1i\#include "/tmp/gettext_stubs.h"' Modules/_localemodule.c
 
-# Disable optional stdlib modules whose headers are missing.
-# (Purge removes stale .so libs but headers from a previous install may
-#  vanish with them -> make must not try to compile those modules.
-#  All of these are non-essential for the CLI use case.)
+# Disable optional stdlib modules whose headers are missing (non-essential for CLI use)
 if [ ! -f $DEPS_DIR/include/zstd.h ]; then
     echo "=== zstd.h not found, disabling _zstd module ==="
     sed -i 's|_zstd _zstd/|##_zstd _zstd/|' Modules/Setup.stdlib 2>/dev/null || true
@@ -90,11 +92,6 @@ if [ ! -f $DEPS_DIR/include/ffi.h ]; then
     echo "=== ffi.h not found, disabling _ctypes module ==="
     sed -i 's|_ctypes|##_ctypes|g' Modules/Setup.stdlib 2>/dev/null || true
     sed -i '/_ctypes/d' Makefile 2>/dev/null || true
-fi
-if [ ! -f $DEPS_DIR/include/ncurses/ncurses.h ] && [ ! -f $DEPS_DIR/include/ncurses.h ]; then
-    echo "=== ncurses.h not found, disabling _curses modules ==="
-    sed -i 's|^_curses |##_curses |' Modules/Setup.stdlib 2>/dev/null || true
-    sed -i 's|^_curses_panel |##_curses_panel |' Modules/Setup.stdlib 2>/dev/null || true
 fi
 
 # Fix ffi: find ffi.h (libffi installs to libdir/include)
