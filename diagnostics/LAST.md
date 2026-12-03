@@ -1,11 +1,10 @@
-# Python build failure diagnostics (run 114)
+# Python build failure diagnostics (run 115)
 
-Run: https://github.com/wyy520110/ohos-python-builder/actions/runs/47075902681
-Commit: 0a0ce87ee5c996ed5caba8722d809c2d2046f088
+Run: https://github.com/wyy520110/ohos-python-builder/actions/runs/47077293627
+Commit: 9929a79c4fa7bbf72e818e2cd3d058880733ca18
 
 ## py-build.log tail (250 lines)
 ```
-/usr/bin/python3 ./Programs/_freeze_module.py abc ./Lib/abc.py Python/frozen_modules/abc.h
 /usr/bin/python3 ./Programs/_freeze_module.py codecs ./Lib/codecs.py Python/frozen_modules/codecs.h
 /usr/bin/python3 ./Programs/_freeze_module.py io ./Lib/io.py Python/frozen_modules/io.h
 /usr/bin/python3 ./Programs/_freeze_module.py _collections_abc ./Lib/_collections_abc.py Python/frozen_modules/_collections_abc.h
@@ -25,13 +24,13 @@ Commit: 0a0ce87ee5c996ed5caba8722d809c2d2046f088
 /usr/bin/python3 ./Programs/_freeze_module.py __phello__.ham.eggs ./Lib/__phello__/ham/eggs.py Python/frozen_modules/__phello__.ham.eggs.h
 /usr/bin/python3 ./Programs/_freeze_module.py __phello__.spam ./Lib/__phello__/spam.py Python/frozen_modules/__phello__.spam.h
 /usr/bin/python3 ./Programs/_freeze_module.py frozen_only ./Tools/freeze/flag.py Python/frozen_modules/frozen_only.h
-/usr/bin/install -c -m 644 ./Tools/gdb/libpython.py python-gdb.py
 _PYTHON_PROJECT_BASE=/home/runner/work/ohos-python-builder/ohos-python-builder/deps/Python-3.14.6 _PYTHON_HOST_PLATFORM=linux-aarch64 PYTHONPATH=./Lib _PYTHON_SYSCONFIGDATA_NAME=_sysconfigdata__linux_aarch64-linux-musl _PYTHON_SYSCONFIGDATA_PATH= /usr/bin/python3 -S -m sysconfig --generate-posix-vars ;\
 if test $? -ne 0 ; then \
 	echo "generate-posix-vars failed" ; \
 	rm -f ./pybuilddir.txt ; \
 	exit 1 ; \
 fi
+/usr/bin/install -c -m 644 ./Tools/gdb/libpython.py python-gdb.py
 /bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Programs/_testembed.o ./Programs/_testembed.c
 sed -e "s,/usr/bin/env python3,/opt/python-3.14.6-ohos-arm64/bin/python3.14," < ./Tools/scripts/idle3 > build/scripts-3.14/idle3.14
 sed -e "s,/usr/bin/env python3,/opt/python-3.14.6-ohos-arm64/bin/python3.14," < ./Tools/scripts/pydoc3 > build/scripts-3.14/pydoc3.14
@@ -56,8 +55,6 @@ The Makefile was updated, you may need to re-run make.
 /bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE_BUILTIN -c ./Modules/faulthandler.c -o Modules/faulthandler.o
 /bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE_BUILTIN -c ./Modules/posixmodule.c -o Modules/posixmodule.o
 /bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE_BUILTIN -c ./Modules/signalmodule.c -o Modules/signalmodule.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE_BUILTIN -c ./Modules/_tracemalloc.c -o Modules/_tracemalloc.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE_BUILTIN -c ./Modules/_suggestions.c -o Modules/_suggestions.o
 ./Modules/posixmodule.c:8588:9: warning: comparison of integers of different signs: 'long' and 'size_t' (aka 'unsigned long') [-Wsign-compare]
         CPU_SET_S(cpu, setsize, cpu_set);
         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -67,6 +64,8 @@ The Makefile was updated, you may need to re-run make.
 /opt/ohos-sdk/linux/native/sysroot/usr/include/sched.h:94:47: note: expanded from macro '__CPU_op_S'
 #define __CPU_op_S(i, size, set, op) ( (i)/8U >= (size) ? 0 : \
                                        ~~~~~~ ^   ~~~~
+/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE_BUILTIN -c ./Modules/_tracemalloc.c -o Modules/_tracemalloc.o
+/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE_BUILTIN -c ./Modules/_suggestions.c -o Modules/_suggestions.o
 /bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE_BUILTIN -c ./Modules/_datetimemodule.c -o Modules/_datetimemodule.o
 /bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE_BUILTIN -c ./Modules/_codecsmodule.c -o Modules/_codecsmodule.o
 /bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE_BUILTIN -c ./Modules/_collectionsmodule.c -o Modules/_collectionsmodule.o
@@ -251,10 +250,11 @@ rm -f Modules/_decimal/libmpdec/libmpdec.a
 /bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/_bz2module.c -o Modules/_bz2module.o
 /bin/clang -shared -L/opt/deps/lib -Wl,-rpath,'$ORIGIN/../lib' -Wl,-rpath,'$ORIGIN/../../../lib'     Modules/_bz2module.o -lbz2  -o Modules/_bz2.cpython-314-aarch64-linux-musl.so
 /bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/_lzmamodule.c -o Modules/_lzmamodule.o
-/bin/clang -shared -L/opt/deps/lib -Wl,-rpath,'$ORIGIN/../lib' -Wl,-rpath,'$ORIGIN/../../../lib'     Modules/_lzmamodule.o -llzma  -o Modules/_lzma.cpython-314-aarch64-linux-musl.so
-ld.lld: error: /opt/deps/lib/liblzma.so is incompatible with aarch64linux
-clang-15: error: linker command failed with exit code 1 (use -v to see invocation)
-make: *** [Makefile:3613: Modules/_lzma.cpython-314-aarch64-linux-musl.so] Error 1
+./Modules/_lzmamodule.c:18:10: fatal error: 'lzma.h' file not found
+#include <lzma.h>
+         ^~~~~~~~
+1 error generated.
+make: *** [Makefile:3612: Modules/_lzmamodule.o] Error 1
 ```
 
 ## config.log tail (80 lines)
