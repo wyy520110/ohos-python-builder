@@ -2,6 +2,10 @@
 # Build CPython 3.14.6 for OHOS ARM64
 set -ex
 
+# [2026-12-03] Tee full build output to /tmp/py-build.log for failure diagnostics
+# (the workflow's auto-diagnose step tails this file into a GitHub issue).
+exec > >(tee /tmp/py-build.log) 2>&1
+
 DEPS_DIR=/opt/deps
 WORKDIR=/home/runner/work/ohos-python-builder/ohos-python-builder
 PREFIX=/opt/python-3.14.6-ohos-arm64
@@ -51,6 +55,9 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     LD=/bin/ld.lld \
     CFLAGS="$CFLAGS -DNO_GETTEXT"
 
+echo "=== configure openssl detection ==="
+grep -E "openssl|ssl" config.log | head -30 || true
+
 # Patch _localemodule.c: provide gettext stubs (libintl not available)
 cat > /tmp/gettext_stubs.h << 'EOF'
 #ifndef GETTEXT_STUBS_H
@@ -97,3 +104,5 @@ make install
 cp /opt/deps/lib/*.so* $PREFIX/lib/ 2>/dev/null || true
 
 echo "=== Python build complete ==="
+echo "=== _ssl/_hashlib modules ==="
+ls -la $PREFIX/lib/python3.14/lib-dynload/_ssl* $PREFIX/lib/python3.14/lib-dynload/_hashlib* 2>/dev/null || echo "WARNING: _ssl/_hashlib missing"

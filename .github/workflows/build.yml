@@ -3,6 +3,9 @@ name: Build Python for OHOS ARM64 (Incremental)
 on:
   workflow_dispatch:
 
+permissions:
+  issues: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -84,11 +87,6 @@ jobs:
           echo "BUILD_PYTHON=$(which python3)" >> $GITHUB_ENV
 
       # === [2026-12-03] DEPS FIRST, PYTHON LAST ===
-      # Previously Python was built FIRST ("fail fast") which meant configure's
-      # --with-openssl=/opt/deps check ran BEFORE openssl existed -> _ssl module
-      # never entered the build config -> tarball shipped without _ssl (device:
-      # "unknown url type: https"). Now all deps build first; python configure
-      # sees /opt/deps/lib/libssl.so and enables _ssl/_hashlib.
       - name: Build sqlite
         id: sqlite
         continue-on-error: true
@@ -148,6 +146,35 @@ jobs:
       - name: Build Python
         id: python
         run: sudo -E bash scripts/build_python.sh
+
+      # === [2026-12-03] Auto-diagnose: python build failure -> create issue with log tail ===
+      - name: Auto-diagnose python failure
+        if: failure() && steps.python.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "### Python build failure diagnostics"
+            echo ""
+            echo "Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo ""
+            echo "#### py-build.log tail (250 lines)"
+            echo '```'
+            sudo tail -250 /tmp/py-build.log 2>/dev/null || echo "(no py-build.log)"
+            echo '```'
+            echo ""
+            echo "#### config.log tail (80 lines)"
+            echo '```'
+            sudo find /home/runner/work -name config.log -exec tail -80 {} \; 2>/dev/null || echo "(no config.log)"
+            echo '```'
+          } > /tmp/diag.md
+          BODY=$(cat /tmp/diag.md)
+          curl -sf -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/issues" \
+            -d "$(jq -n --arg t "Python build failed (auto-diag run ${{ github.run_number }})" --arg b "$BODY" '{title: \$t, body: \$b}')" \
+            || echo "issue creation failed (token perms?)"
 
       # === Upload deps artifact (always, even if some failed) ===
       - name: Pack deps for artifact
