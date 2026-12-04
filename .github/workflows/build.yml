@@ -37,16 +37,23 @@ jobs:
             sudo mkdir -p /opt/ohos-sdk
             sudo cp -r ohos-sdk/linux /opt/ohos-sdk/linux
           fi
-          for tool in clang clang++; do
-            printf '%s\n' '#!/bin/sh' "exec $sdk/llvm/bin/$tool --target=aarch64-linux-ohos --sysroot=$sdk/sysroot"' "$@"' | sudo tee "/bin/$tool"
-            sudo chmod 0755 "/bin/$tool"
-          done
+          wrappers=$(mktemp -d)
+          trap 'rm -rf -- "$wrappers"' EXIT
+          wrapper() {
+            name=$1; shift
+            printf '%s\n' '#!/bin/sh' "exec $*"' "$@"' > "$wrappers/$name"
+            sudo install -m 0755 "$wrappers/$name" "/bin/$name"
+          }
+          wrapper clang "$sdk/llvm/bin/clang" --driver-mode=gcc --target=aarch64-linux-ohos "--sysroot=$sdk/sysroot"
+          wrapper clang++ "$sdk/llvm/bin/clang" --driver-mode=g++ --target=aarch64-linux-ohos "--sysroot=$sdk/sysroot"
           for tool in ld.lld llvm-ar llvm-ranlib llvm-nm llvm-objcopy llvm-objdump llvm-readelf llvm-strip llvm-addr2line llvm-cxxfilt llvm-size llvm-strings; do
-            printf '%s\n' '#!/bin/sh' "exec $sdk/llvm/bin/$tool"' "$@"' | sudo tee "/bin/$tool"
-            sudo chmod 0755 "/bin/$tool"
+            wrapper "$tool" "$sdk/llvm/bin/$tool"
           done
-          printf '%s\n' '#!/bin/sh' "exec $sdk/llvm/bin/llvm-strip"' "$@"' | sudo tee /bin/strip
-          sudo chmod 0755 /bin/strip
+          wrapper strip "$sdk/llvm/bin/llvm-strip"
+          printf '%s\n' '#if defined(__cplusplus) || !defined(__aarch64__)' '#error expected AArch64 C' '#endif' 'int probe(void) { return 0; }' > "$wrappers/probe.c"
+          printf '%s\n' '#if !defined(__cplusplus) || !defined(__aarch64__)' '#error expected AArch64 C++' '#endif' 'int probe() { return 0; }' > "$wrappers/probe.cpp"
+          /bin/clang -std=c11 -fsyntax-only "$wrappers/probe.c"
+          /bin/clang++ -std=c++17 -fsyntax-only "$wrappers/probe.cpp"
           sudo mkdir -p /opt/deps
 
       - name: Set environment
