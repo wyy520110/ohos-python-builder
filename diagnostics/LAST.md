@@ -1,260 +1,260 @@
-# Python build failure diagnostics (run 121)
+# Python build failure diagnostics (run 122)
 
-Run: https://github.com/wyy520110/ohos-python-builder/actions/runs/47244656108
-Commit: 5b33b5021ca8c08d3bbcf35fcd705429b4167c9e
+Run: https://github.com/wyy520110/ohos-python-builder/actions/runs/47247114779
+Commit: d3e037df2edb394a8c6e08d467306d85258402ce
 
 ## py-build.log tail (250 lines)
 ```
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/object.o Objects/object.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/obmalloc.o Objects/obmalloc.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/picklebufobject.o Objects/picklebufobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/rangeobject.o Objects/rangeobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/setobject.o Objects/setobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/sliceobject.o Objects/sliceobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/structseq.o Objects/structseq.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/templateobject.o Objects/templateobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/tupleobject.o Objects/tupleobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/typeobject.o Objects/typeobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/typevarobject.o Objects/typevarobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/unicodeobject.o Objects/unicodeobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/unicodectype.o Objects/unicodectype.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/unionobject.o Objects/unionobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Objects/weakrefobject.o Objects/weakrefobject.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/_contextvars.o Python/_contextvars.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/_warnings.o Python/_warnings.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/Python-ast.o Python/Python-ast.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/Python-tokenize.o Python/Python-tokenize.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/asdl.o Python/asdl.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/assemble.o Python/assemble.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/ast.o Python/ast.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/ast_preprocess.o Python/ast_preprocess.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/ast_unparse.o Python/ast_unparse.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/bltinmodule.o Python/bltinmodule.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/brc.o Python/brc.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE  -o Python/ceval.o Python/ceval.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/codecs.o Python/codecs.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/codegen.o Python/codegen.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/compile.o Python/compile.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/context.o Python/context.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/critical_section.o Python/critical_section.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/crossinterp.o Python/crossinterp.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/dynamic_annotations.o Python/dynamic_annotations.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/errors.o Python/errors.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/flowgraph.o Python/flowgraph.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/frame.o Python/frame.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/frozenmain.o Python/frozenmain.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/future.o Python/future.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/gc.o Python/gc.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/gc_free_threading.o Python/gc_free_threading.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/gc_gil.o Python/gc_gil.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/getargs.o Python/getargs.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/getcompiler.o Python/getcompiler.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/getcopyright.o Python/getcopyright.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -DPLATFORM='"linux"' -o Python/getplatform.o ./Python/getplatform.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/getversion.o Python/getversion.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/ceval_gil.o Python/ceval_gil.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/hamt.o Python/hamt.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/hashtable.o Python/hashtable.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/import.o Python/import.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -I. -o Python/importdl.o ./Python/importdl.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/index_pool.o Python/index_pool.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/initconfig.o Python/initconfig.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/interpconfig.o Python/interpconfig.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/instrumentation.o Python/instrumentation.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/instruction_sequence.o Python/instruction_sequence.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/intrinsics.o Python/intrinsics.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/jit.o Python/jit.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/legacy_tracing.o Python/legacy_tracing.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/lock.o Python/lock.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/marshal.o Python/marshal.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/modsupport.o Python/modsupport.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/mysnprintf.o Python/mysnprintf.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/mystrtoul.o Python/mystrtoul.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/object_stack.o Python/object_stack.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/optimizer.o Python/optimizer.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/optimizer_analysis.o Python/optimizer_analysis.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/optimizer_symbols.o Python/optimizer_symbols.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/parking_lot.o Python/parking_lot.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pathconfig.o Python/pathconfig.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/preconfig.o Python/preconfig.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pyarena.o Python/pyarena.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pyctype.o Python/pyctype.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pyfpe.o Python/pyfpe.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pyhash.o Python/pyhash.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pylifecycle.o Python/pylifecycle.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pymath.o Python/pymath.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pystate.o Python/pystate.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pythonrun.o Python/pythonrun.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pytime.o Python/pytime.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/qsbr.o Python/qsbr.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/bootstrap_hash.o Python/bootstrap_hash.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/specialize.o Python/specialize.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/stackrefs.o Python/stackrefs.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/structmember.o Python/structmember.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/symtable.o Python/symtable.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE \
-	-DABIFLAGS='""' \
-	-DMULTIARCH=\"aarch64-linux-musl\" \
-	-o Python/sysmodule.o ./Python/sysmodule.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/thread.o Python/thread.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/traceback.o Python/traceback.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/tracemalloc.o Python/tracemalloc.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/uniqueid.o Python/uniqueid.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/getopt.o Python/getopt.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pystrcmp.o Python/pystrcmp.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pystrtod.o Python/pystrtod.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/pystrhex.o Python/pystrhex.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE  -o Python/dtoa.o Python/dtoa.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/formatter_unicode.o Python/formatter_unicode.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/fileutils.o Python/fileutils.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/suggestions.o Python/suggestions.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/perf_trampoline.o Python/perf_trampoline.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/perf_jit_trampoline.o Python/perf_jit_trampoline.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Python/remote_debugging.o Python/remote_debugging.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE \
-	-DSOABI='"cpython-314-aarch64-linux-musl"' \
-	-o Python/dynload_shlib.o ./Python/dynload_shlib.c
-./Modules/makesetup -c ./Modules/config.c.in \
-			-s Modules \
-			Modules/Setup.local \
-			Modules/Setup.stdlib \
-			Modules/Setup.bootstrap \
-			./Modules/Setup
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Modules/main.o Modules/main.c
-/bin/clang -c -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -DPy_BUILD_CORE -o Modules/gcmodule.o Modules/gcmodule.c
-/usr/bin/python3 ./Programs/_freeze_module.py getpath ./Modules/getpath.py Python/frozen_modules/getpath.h
-/usr/bin/python3 ./Programs/_freeze_module.py importlib._bootstrap ./Lib/importlib/_bootstrap.py Python/frozen_modules/importlib._bootstrap.h
-/usr/bin/python3 ./Programs/_freeze_module.py importlib._bootstrap_external ./Lib/importlib/_bootstrap_external.py Python/frozen_modules/importlib._bootstrap_external.h
-maksetup: '_lzma' was handled by previous rule.
-maksetup: '_zstd' was handled by previous rule.
-/usr/bin/python3 ./Programs/_freeze_module.py zipimport ./Lib/zipimport.py Python/frozen_modules/zipimport.h
-/usr/bin/python3 ./Programs/_freeze_module.py abc ./Lib/abc.py Python/frozen_modules/abc.h
-/usr/bin/python3 ./Programs/_freeze_module.py codecs ./Lib/codecs.py Python/frozen_modules/codecs.h
-/usr/bin/python3 ./Programs/_freeze_module.py io ./Lib/io.py Python/frozen_modules/io.h
-/usr/bin/python3 ./Programs/_freeze_module.py _collections_abc ./Lib/_collections_abc.py Python/frozen_modules/_collections_abc.h
-/usr/bin/python3 ./Programs/_freeze_module.py _sitebuiltins ./Lib/_sitebuiltins.py Python/frozen_modules/_sitebuiltins.h
-/usr/bin/python3 ./Programs/_freeze_module.py genericpath ./Lib/genericpath.py Python/frozen_modules/genericpath.h
-/usr/bin/python3 ./Programs/_freeze_module.py ntpath ./Lib/ntpath.py Python/frozen_modules/ntpath.h
-/usr/bin/python3 ./Programs/_freeze_module.py posixpath ./Lib/posixpath.py Python/frozen_modules/posixpath.h
-/usr/bin/python3 ./Programs/_freeze_module.py os ./Lib/os.py Python/frozen_modules/os.h
-/usr/bin/python3 ./Programs/_freeze_module.py site ./Lib/site.py Python/frozen_modules/site.h
-/usr/bin/python3 ./Programs/_freeze_module.py stat ./Lib/stat.py Python/frozen_modules/stat.h
-/usr/bin/python3 ./Programs/_freeze_module.py importlib.util ./Lib/importlib/util.py Python/frozen_modules/importlib.util.h
-/usr/bin/python3 ./Programs/_freeze_module.py importlib.machinery ./Lib/importlib/machinery.py Python/frozen_modules/importlib.machinery.h
-/usr/bin/python3 ./Programs/_freeze_module.py runpy ./Lib/runpy.py Python/frozen_modules/runpy.h
-/usr/bin/python3 ./Programs/_freeze_module.py __hello__ ./Lib/__hello__.py Python/frozen_modules/__hello__.h
-/usr/bin/python3 ./Programs/_freeze_module.py __phello__ ./Lib/__phello__/__init__.py Python/frozen_modules/__phello__.h
-/usr/bin/python3 ./Programs/_freeze_module.py __phello__.ham ./Lib/__phello__/ham/__init__.py Python/frozen_modules/__phello__.ham.h
-/usr/bin/python3 ./Programs/_freeze_module.py __phello__.ham.eggs ./Lib/__phello__/ham/eggs.py Python/frozen_modules/__phello__.ham.eggs.h
-/usr/bin/python3 ./Programs/_freeze_module.py __phello__.spam ./Lib/__phello__/spam.py Python/frozen_modules/__phello__.spam.h
-/usr/bin/python3 ./Programs/_freeze_module.py frozen_only ./Tools/freeze/flag.py Python/frozen_modules/frozen_only.h
-_PYTHON_PROJECT_BASE=/home/runner/work/ohos-python-builder/ohos-python-builder/deps/Python-3.14.6 _PYTHON_HOST_PLATFORM=linux-aarch64 PYTHONPATH=./Lib _PYTHON_SYSCONFIGDATA_NAME=_sysconfigdata__linux_aarch64-linux-musl _PYTHON_SYSCONFIGDATA_PATH= /usr/bin/python3 -S -m sysconfig --generate-posix-vars ;\
-if test $? -ne 0 ; then \
-	echo "generate-posix-vars failed" ; \
-	rm -f ./pybuilddir.txt ; \
-	exit 1 ; \
+/usr/bin/install -c -m 644 ./Include/internal/pycore_interpolation.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_intrinsics.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_jit.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_list.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_llist.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_lock.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_long.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_magic_number.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_memoryobject.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_mimalloc.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_modsupport.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_moduleobject.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_namespace.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_object.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_object_alloc.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_object_deferred.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_object_stack.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_object_state.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_obmalloc.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_obmalloc_init.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_opcode_metadata.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_opcode_utils.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_optimizer.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_parking_lot.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_parser.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pathconfig.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pyarena.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pyatomic_ft_wrappers.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pybuffer.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pyerrors.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pyhash.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pylifecycle.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pymath.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pymem.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pymem_init.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pystate.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pystats.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pythonrun.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_pythread.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_qsbr.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_range.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_runtime.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_runtime_init.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_runtime_init_generated.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_runtime_structs.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_semaphore.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_setobject.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_signal.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_sliceobject.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_stackref.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_stats.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_strhex.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_structs.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_structseq.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_symtable.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_sysmodule.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_template.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_time.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_token.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_traceback.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_tracemalloc.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_tstate.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_tuple.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_typedefs.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_typeobject.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_typevarobject.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_ucnhash.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_unicodeobject.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_unicodeobject_generated.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_unionobject.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_uniqueid.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_uop_ids.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_uop_metadata.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_warnings.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/pycore_weakref.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal
+/usr/bin/install -c -m 644 ./Include/internal/mimalloc/mimalloc.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal/mimalloc/mimalloc.h
+/usr/bin/install -c -m 644 ./Include/internal/mimalloc/mimalloc/atomic.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal/mimalloc/mimalloc
+/usr/bin/install -c -m 644 ./Include/internal/mimalloc/mimalloc/internal.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal/mimalloc/mimalloc
+/usr/bin/install -c -m 644 ./Include/internal/mimalloc/mimalloc/prim.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal/mimalloc/mimalloc
+/usr/bin/install -c -m 644 ./Include/internal/mimalloc/mimalloc/track.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal/mimalloc/mimalloc
+/usr/bin/install -c -m 644 ./Include/internal/mimalloc/mimalloc/types.h /opt/python-3.14.6-ohos-arm64/include/python3.14/internal/mimalloc/mimalloc
+echo /usr/bin/install -c -m 644 pyconfig.h /opt/python-3.14.6-ohos-arm64/include/python3.14/pyconfig.h
+/usr/bin/install -c -m 644 pyconfig.h /opt/python-3.14.6-ohos-arm64/include/python3.14/pyconfig.h
+/usr/bin/install -c -m 644 pyconfig.h /opt/python-3.14.6-ohos-arm64/include/python3.14/pyconfig.h
+Creating directory /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl
+Creating directory /opt/python-3.14.6-ohos-arm64/lib/pkgconfig
+/usr/bin/install -c -m 644 Modules/config.c /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl/config.c
+/usr/bin/install -c -m 644 ./Modules/config.c.in /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl/config.c.in
+/usr/bin/install -c -m 644 Makefile /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl/Makefile
+/usr/bin/install -c -m 644 ./Modules/Setup /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl/Setup
+/usr/bin/install -c -m 644 Modules/Setup.bootstrap /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl/Setup.bootstrap
+/usr/bin/install -c -m 644 Modules/Setup.stdlib /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl/Setup.stdlib
+/usr/bin/install -c -m 644 Modules/Setup.local /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl/Setup.local
+/usr/bin/install -c -m 644 Misc/python.pc /opt/python-3.14.6-ohos-arm64/lib/pkgconfig/python-3.14.pc
+/usr/bin/install -c -m 644 Misc/python-embed.pc /opt/python-3.14.6-ohos-arm64/lib/pkgconfig/python-3.14-embed.pc
+/usr/bin/install -c ./Modules/makesetup /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl/makesetup
+/usr/bin/install -c ./install-sh /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl/install-sh
+/usr/bin/install -c python-config.py /opt/python-3.14.6-ohos-arm64/lib/python3.14/config-3.14-aarch64-linux-musl/python-config.py
+/usr/bin/install -c python-config /opt/python-3.14.6-ohos-arm64/bin/python3.14-config
+/usr/bin/install -c build/scripts-3.14/idle3.14 /opt/python-3.14.6-ohos-arm64/bin/idle3.14
+/usr/bin/install -c build/scripts-3.14/pydoc3.14 /opt/python-3.14.6-ohos-arm64/bin/pydoc3.14
+Creating directory /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload
+/usr/bin/install -c -m 755 Modules/array.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/array.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_asyncio.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_asyncio.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_bisect.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_bisect.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_csv.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_csv.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_heapq.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_heapq.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_json.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_json.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_lsprof.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_lsprof.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_pickle.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_pickle.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_queue.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_queue.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_random.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_random.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_remote_debugging.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_remote_debugging.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_struct.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_struct.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_interpreters.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_interpreters.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_interpchannels.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_interpchannels.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_interpqueues.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_interpqueues.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_zoneinfo.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_zoneinfo.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/math.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/math.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/cmath.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/cmath.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_statistics.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_statistics.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_decimal.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_decimal.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/binascii.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/binascii.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_bz2.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_bz2.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/zlib.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/zlib.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_md5.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_md5.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_sha1.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_sha1.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_sha2.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_sha2.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_sha3.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_sha3.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_blake2.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_blake2.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_hmac.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_hmac.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/pyexpat.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/pyexpat.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_elementtree.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_elementtree.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_codecs_cn.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_codecs_cn.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_codecs_hk.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_codecs_hk.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_codecs_iso2022.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_codecs_iso2022.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_codecs_jp.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_codecs_jp.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_codecs_kr.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_codecs_kr.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_codecs_tw.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_codecs_tw.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_multibytecodec.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_multibytecodec.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/unicodedata.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/unicodedata.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/fcntl.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/fcntl.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/grp.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/grp.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/mmap.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/mmap.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_posixsubprocess.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_posixsubprocess.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/resource.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/resource.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/select.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/select.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_socket.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_socket.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/syslog.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/syslog.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/termios.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/termios.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_posixshmem.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_posixshmem.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_multiprocessing.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_multiprocessing.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_ssl.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_ssl.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_hashlib.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_hashlib.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/xxsubtype.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/xxsubtype.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_xxtestfuzz.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_xxtestfuzz.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_testbuffer.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_testbuffer.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_testinternalcapi.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_testinternalcapi.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_testcapi.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_testcapi.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_testlimitedcapi.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_testlimitedcapi.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_testclinic.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_testclinic.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_testclinic_limited.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_testclinic_limited.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_testimportmultiple.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_testimportmultiple.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_testmultiphase.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_testmultiphase.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/_testsinglephase.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_testsinglephase.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/xxlimited.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/xxlimited.cpython-314-aarch64-linux-musl.so
+/usr/bin/install -c -m 755 Modules/xxlimited_35.cpython-314-aarch64-linux-musl.so /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/xxlimited_35.cpython-314-aarch64-linux-musl.so
+Creating directory /opt/python-3.14.6-ohos-arm64/share/man
+Creating directory /opt/python-3.14.6-ohos-arm64/share/man/man1
+/usr/bin/install -c -m 644 ./Misc/python.man \
+	/opt/python-3.14.6-ohos-arm64/share/man/man1/python3.14.1
+if test ! -d /opt/python-3.14.6-ohos-arm64/lib/pkgconfig; then \
+	echo "Creating directory /opt/python-3.14.6-ohos-arm64/lib/pkgconfig"; \
+	/usr/bin/install -c -d -m 755 /opt/python-3.14.6-ohos-arm64/lib/pkgconfig; \
 fi
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/basearith.o ./Modules/_decimal/libmpdec/basearith.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/constants.o ./Modules/_decimal/libmpdec/constants.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/context.o ./Modules/_decimal/libmpdec/context.c
-maksetup: '_ctypes' was handled by previous rule.
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/convolute.o ./Modules/_decimal/libmpdec/convolute.c
-Written build/lib.linux-aarch64-3.14/_sysconfigdata__linux_aarch64-linux-musl.py
-Written build/lib.linux-aarch64-3.14/_sysconfig_vars__linux_aarch64-linux-musl.json
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/crt.o ./Modules/_decimal/libmpdec/crt.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/difradix2.o ./Modules/_decimal/libmpdec/difradix2.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/fnt.o ./Modules/_decimal/libmpdec/fnt.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/fourstep.o ./Modules/_decimal/libmpdec/fourstep.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/io.o ./Modules/_decimal/libmpdec/io.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/mpalloc.o ./Modules/_decimal/libmpdec/mpalloc.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/mpdecimal.o ./Modules/_decimal/libmpdec/mpdecimal.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/numbertheory.o ./Modules/_decimal/libmpdec/numbertheory.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/sixstep.o ./Modules/_decimal/libmpdec/sixstep.c
-/bin/clang -c -I./Modules/_decimal/libmpdec -DCONFIG_64=1 -DANSI=1 -DHAVE_UINT128_T=1 -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_decimal/libmpdec/transpose.o ./Modules/_decimal/libmpdec/transpose.c
-maksetup: '_ctypes_test' was handled by previous rule.
-/bin/clang -c -I./Modules/_hacl -I./Modules/_hacl/include -D_BSD_SOURCE -D_DEFAULT_SOURCE -DLINUX_NO_EXPLICIT_BZERO -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_hacl/Hacl_Hash_MD5.o ./Modules/_hacl/Hacl_Hash_MD5.c
-/bin/clang -c -I./Modules/_hacl -I./Modules/_hacl/include -D_BSD_SOURCE -D_DEFAULT_SOURCE -DLINUX_NO_EXPLICIT_BZERO -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_hacl/Hacl_Hash_SHA1.o ./Modules/_hacl/Hacl_Hash_SHA1.c
-/bin/clang -c -I./Modules/_hacl -I./Modules/_hacl/include -D_BSD_SOURCE -D_DEFAULT_SOURCE -DLINUX_NO_EXPLICIT_BZERO -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_hacl/Hacl_Hash_SHA2.o ./Modules/_hacl/Hacl_Hash_SHA2.c
-/bin/clang -c -I./Modules/_hacl -I./Modules/_hacl/include -D_BSD_SOURCE -D_DEFAULT_SOURCE -DLINUX_NO_EXPLICIT_BZERO -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_hacl/Hacl_Hash_SHA3.o ./Modules/_hacl/Hacl_Hash_SHA3.c
-The Makefile was updated, you may need to re-run make.
-/bin/clang -c -I./Modules/_hacl -I./Modules/_hacl/include -D_BSD_SOURCE -D_DEFAULT_SOURCE -DLINUX_NO_EXPLICIT_BZERO -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_hacl/Hacl_Hash_Blake2s.o ./Modules/_hacl/Hacl_Hash_Blake2s.c
-/bin/clang -c -I./Modules/_hacl -I./Modules/_hacl/include -D_BSD_SOURCE -D_DEFAULT_SOURCE -DLINUX_NO_EXPLICIT_BZERO -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_hacl/Hacl_Hash_Blake2b.o ./Modules/_hacl/Hacl_Hash_Blake2b.c
-/bin/clang -c -I./Modules/_hacl -I./Modules/_hacl/include -D_BSD_SOURCE -D_DEFAULT_SOURCE -DLINUX_NO_EXPLICIT_BZERO -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_hacl/Lib_Memzero0.o ./Modules/_hacl/Lib_Memzero0.c
-./Modules/_hacl/Lib_Memzero0.c:66:6: warning: "Your platform does not support any safe implementation of memzero -- consider a pull request!" [-W#warnings]
-    #warning "Your platform does not support any safe implementation of memzero -- consider a pull request!"
-     ^
-1 warning generated.
-/bin/clang -c -I./Modules/_hacl -I./Modules/_hacl/include -D_BSD_SOURCE -D_DEFAULT_SOURCE -DLINUX_NO_EXPLICIT_BZERO -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_hacl/Hacl_HMAC.o ./Modules/_hacl/Hacl_HMAC.c
-/bin/clang -Wno-unused-variable -c -I./Modules/_hacl -I./Modules/_hacl/include -D_BSD_SOURCE -D_DEFAULT_SOURCE -DLINUX_NO_EXPLICIT_BZERO -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/_hacl/Hacl_Streaming_HMAC.o ./Modules/_hacl/Hacl_Streaming_HMAC.c
-/bin/clang -c -I./Modules/expat -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/expat/xmlparse.o ./Modules/expat/xmlparse.c
-/bin/clang -c -I./Modules/expat -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/expat/xmlrole.o ./Modules/expat/xmlrole.c
-/bin/clang -c -I./Modules/expat -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -o Modules/expat/xmltok.o ./Modules/expat/xmltok.c
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/cjkcodecs/_codecs_cn.c -o Modules/cjkcodecs/_codecs_cn.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/cjkcodecs/_codecs_hk.c -o Modules/cjkcodecs/_codecs_hk.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/cjkcodecs/_codecs_iso2022.c -o Modules/cjkcodecs/_codecs_iso2022.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/cjkcodecs/_codecs_jp.c -o Modules/cjkcodecs/_codecs_jp.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/cjkcodecs/_codecs_kr.c -o Modules/cjkcodecs/_codecs_kr.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/cjkcodecs/_codecs_tw.c -o Modules/cjkcodecs/_codecs_tw.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/cjkcodecs/multibytecodec.c -o Modules/cjkcodecs/multibytecodec.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/unicodedata.c -o Modules/unicodedata.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/fcntlmodule.c -o Modules/fcntlmodule.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/grpmodule.c -o Modules/grpmodule.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/mmapmodule.c -o Modules/mmapmodule.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/_posixsubprocess.c -o Modules/_posixsubprocess.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/resource.c -o Modules/resource.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/selectmodule.c -o Modules/selectmodule.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/socketmodule.c -o Modules/socketmodule.o
-/bin/clang  -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -DNO_GETTEXT -I/opt/deps/include   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I./Include/internal -I./Include/internal/mimalloc  -I. -I./Include   -fPIC -fPIC -c ./Modules/syslogmodule.c -o Modules/syslogmodule.o
-In file included from ./Modules/socketmodule.c:264:
-In file included from ./Modules/socketmodule.h:186:
-In file included from /opt/ohos-sdk/linux/native/sysroot/usr/include/linux/netfilter_ipv4.h:21:
-In file included from /opt/ohos-sdk/linux/native/sysroot/usr/include/linux/netfilter.h:23:
-In file included from /opt/ohos-sdk/linux/native/sysroot/usr/include/linux/in.h:24:
-/opt/ohos-sdk/linux/native/sysroot/usr/include/linux/socket.h:23:8: error: redefinition of 'sockaddr_storage'
-struct sockaddr_storage {
-       ^
-/opt/ohos-sdk/linux/native/sysroot/usr/include/sys/socket.h:377:8: note: previous definition is here
-struct sockaddr_storage {
-       ^
-./Modules/socketmodule.c:4334:33: warning: comparison of integers of different signs: 'unsigned long' and 'long' [-Wsign-compare]
-         cmsgh != NULL; cmsgh = CMSG_NXTHDR(&msg, cmsgh)) {
-                                ^~~~~~~~~~~~~~~~~~~~~~~~
-/opt/ohos-sdk/linux/native/sysroot/usr/include/sys/socket.h:360:44: note: expanded from macro 'CMSG_NXTHDR'
-        __CMSG_LEN(cmsg) + sizeof(struct cmsghdr) >= __MHDR_END(mhdr) - (unsigned char *)(cmsg) \
-        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-./Modules/socketmodule.c:4387:33: warning: comparison of integers of different signs: 'unsigned long' and 'long' [-Wsign-compare]
-         cmsgh != NULL; cmsgh = CMSG_NXTHDR(&msg, cmsgh)) {
-                                ^~~~~~~~~~~~~~~~~~~~~~~~
-/opt/ohos-sdk/linux/native/sysroot/usr/include/sys/socket.h:360:44: note: expanded from macro 'CMSG_NXTHDR'
-        __CMSG_LEN(cmsg) + sizeof(struct cmsghdr) >= __MHDR_END(mhdr) - (unsigned char *)(cmsg) \
-        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-./Modules/socketmodule.c:5027:54: warning: comparison of integers of different signs: 'unsigned long' and 'long' [-Wsign-compare]
-            cmsgh = (i == 0) ? CMSG_FIRSTHDR(&msg) : CMSG_NXTHDR(&msg, cmsgh);
-                                                     ^~~~~~~~~~~~~~~~~~~~~~~~
-/opt/ohos-sdk/linux/native/sysroot/usr/include/sys/socket.h:360:44: note: expanded from macro 'CMSG_NXTHDR'
-        __CMSG_LEN(cmsg) + sizeof(struct cmsghdr) >= __MHDR_END(mhdr) - (unsigned char *)(cmsg) \
-        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-./Modules/socketmodule.c:5214:18: warning: comparison of integers of different signs: 'unsigned long' and 'long' [-Wsign-compare]
-        header = CMSG_NXTHDR(&msg, header);
-                 ^~~~~~~~~~~~~~~~~~~~~~~~~
-/opt/ohos-sdk/linux/native/sysroot/usr/include/sys/socket.h:360:44: note: expanded from macro 'CMSG_NXTHDR'
-        __CMSG_LEN(cmsg) + sizeof(struct cmsghdr) >= __MHDR_END(mhdr) - (unsigned char *)(cmsg) \
-        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-./Modules/socketmodule.c:5230:18: warning: comparison of integers of different signs: 'unsigned long' and 'long' [-Wsign-compare]
-        header = CMSG_NXTHDR(&msg, header);
-                 ^~~~~~~~~~~~~~~~~~~~~~~~~
-/opt/ohos-sdk/linux/native/sysroot/usr/include/sys/socket.h:360:44: note: expanded from macro 'CMSG_NXTHDR'
-        __CMSG_LEN(cmsg) + sizeof(struct cmsghdr) >= __MHDR_END(mhdr) - (unsigned char *)(cmsg) \
-        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-./Modules/socketmodule.c:8450:22: error: use of undeclared identifier 'CAN_RAW_FD_FRAMES'
-    ADD_INT_MACRO(m, CAN_RAW_FD_FRAMES);
-                     ^
-./Modules/socketmodule.c:8453:22: error: use of undeclared identifier 'CAN_RAW_JOIN_FILTERS'
-    ADD_INT_MACRO(m, CAN_RAW_JOIN_FILTERS);
-                     ^
-5 warnings and 3 errors generated.
-make: *** [Makefile:3662: Modules/socketmodule.o] Error 1
-make: *** Waiting for unfinished jobs....
+if test -f /opt/python-3.14.6-ohos-arm64/bin/python3 -o -h /opt/python-3.14.6-ohos-arm64/bin/python3; \
+then rm -f /opt/python-3.14.6-ohos-arm64/bin/python3; \
+else true; \
+fi
+(cd /opt/python-3.14.6-ohos-arm64/bin; ln -s python3.14 python3)
+if test "3.14" != "3.14"; then \
+	rm -f /opt/python-3.14.6-ohos-arm64/bin/python3.14-config; \
+	(cd /opt/python-3.14.6-ohos-arm64/bin; ln -s python3.14-config python3.14-config); \
+	rm -f /opt/python-3.14.6-ohos-arm64/lib/pkgconfig/python-3.14.pc; \
+	(cd /opt/python-3.14.6-ohos-arm64/lib/pkgconfig; ln -s python-3.14.pc python-3.14.pc); \
+	rm -f /opt/python-3.14.6-ohos-arm64/lib/pkgconfig/python-3.14-embed.pc; \
+	(cd /opt/python-3.14.6-ohos-arm64/lib/pkgconfig; ln -s python-3.14-embed.pc python-3.14-embed.pc); \
+fi
+rm -f /opt/python-3.14.6-ohos-arm64/bin/python3-config
+(cd /opt/python-3.14.6-ohos-arm64/bin; ln -s python3.14-config python3-config)
+rm -f /opt/python-3.14.6-ohos-arm64/lib/pkgconfig/python3.pc
+(cd /opt/python-3.14.6-ohos-arm64/lib/pkgconfig; ln -s python-3.14.pc python3.pc)
+rm -f /opt/python-3.14.6-ohos-arm64/lib/pkgconfig/python3-embed.pc
+(cd /opt/python-3.14.6-ohos-arm64/lib/pkgconfig; ln -s python-3.14-embed.pc python3-embed.pc)
+rm -f /opt/python-3.14.6-ohos-arm64/bin/idle3
+(cd /opt/python-3.14.6-ohos-arm64/bin; ln -s idle3.14 idle3)
+rm -f /opt/python-3.14.6-ohos-arm64/bin/pydoc3
+(cd /opt/python-3.14.6-ohos-arm64/bin; ln -s pydoc3.14 pydoc3)
+if test "x" != "x" ; then \
+	rm -f /opt/python-3.14.6-ohos-arm64/bin/python3-32; \
+	(cd /opt/python-3.14.6-ohos-arm64/bin; ln -s python3.14-32 python3-32) \
+fi
+if test "x" != "x" ; then \
+	rm -f /opt/python-3.14.6-ohos-arm64/bin/python3-intel64; \
+	(cd /opt/python-3.14.6-ohos-arm64/bin; ln -s python3.14-intel64 python3-intel64) \
+fi
+rm -f /opt/python-3.14.6-ohos-arm64/share/man/man1/python3.1
+(cd /opt/python-3.14.6-ohos-arm64/share/man/man1; ln -s python3.14.1 python3.1)
+if test "xupgrade" != "xno"  ; then \
+	case upgrade in \
+		upgrade) ensurepip="--upgrade" ;; \
+		install|*) ensurepip="" ;; \
+	esac; \
+	 _PYTHON_PROJECT_BASE=/home/runner/work/ohos-python-builder/ohos-python-builder/deps/Python-3.14.6 _PYTHON_HOST_PLATFORM=linux-aarch64 PYTHONPATH=./Lib _PYTHON_SYSCONFIGDATA_NAME=_sysconfigdata__linux_aarch64-linux-musl _PYTHON_SYSCONFIGDATA_PATH=/home/runner/work/ohos-python-builder/ohos-python-builder/deps/Python-3.14.6/build/lib.linux-aarch64-3.14 /usr/bin/python3 -m ensurepip \
+		$ensurepip --root=/ ; \
+fi
+Looking in links: /tmp/tmpzhepwneq
+Requirement already satisfied: pip in /usr/lib/python3/dist-packages (25.1.1)
+Processing /tmp/tmpzhepwneq/pip-26.1.2-py3-none-any.whl
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 25.1.1
+error: uninstall-no-record-file
+
+× Cannot uninstall pip 25.1.1
+╰─> The package's contents are unknown: no RECORD file was found for pip.
+
+hint: The package was installed by debian. You should check if it can uninstall the package.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/ohos-python-builder/ohos-python-builder/deps/Python-3.14.6/Lib/ensurepip/__main__.py", line 5, in <module>
+    sys.exit(ensurepip._main())
+             ~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/ohos-python-builder/ohos-python-builder/deps/Python-3.14.6/Lib/ensurepip/__init__.py", line 258, in _main
+    return _bootstrap(
+        root=args.root,
+    ...<4 lines>...
+        default_pip=args.default_pip,
+    )
+  File "/home/runner/work/ohos-python-builder/ohos-python-builder/deps/Python-3.14.6/Lib/ensurepip/__init__.py", line 173, in _bootstrap
+    return _run_pip([*args, "pip"], [os.fsdecode(tmp_wheel_path)])
+  File "/home/runner/work/ohos-python-builder/ohos-python-builder/deps/Python-3.14.6/Lib/ensurepip/__init__.py", line 88, in _run_pip
+    return subprocess.run(cmd, check=True).returncode
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ohos-python-builder/ohos-python-builder/deps/Python-3.14.6/Lib/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-W', 'ignore::DeprecationWarning', '-c', '\nimport runpy\nimport sys\nsys.path = [\'/tmp/tmpzhepwneq/pip-26.1.2-py3-none-any.whl\'] + sys.path\nsys.argv[1:] = [\'install\', \'--no-cache-dir\', \'--no-index\', \'--find-links\', \'/tmp/tmpzhepwneq\', \'--root\', \'/\', \'--upgrade\', \'pip\']\nrunpy.run_module("pip", run_name="__main__", alter_sys=True)\n']' returned non-zero exit status 1.
+make: *** [Makefile:2514: install] Error 1
 ```
 
 ## config.log tail (80 lines)
