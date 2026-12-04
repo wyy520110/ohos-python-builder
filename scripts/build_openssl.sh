@@ -5,10 +5,16 @@ exec > >(tee /tmp/py-build.log) 2>&1
 
 DEPS_DIR=/opt/deps
 SDK=/opt/ohos-sdk/linux/native
-CC=/bin/clang
 AR=$SDK/llvm/bin/llvm-ar
 RANLIB=$SDK/llvm/bin/llvm-ranlib
 READELF=$SDK/llvm/bin/llvm-readelf
+
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+CC=$scratch/ohos-clang
+printf '%s\n' '#!/bin/sh' "exec $SDK/llvm/bin/clang --driver-mode=gcc --target=aarch64-linux-ohos --sysroot=$SDK/sysroot"' "$@"' > "$CC"
+chmod +x "$CC"
+printf '%s\n' '#ifdef __cplusplus' '#error OpenSSL requires the C compiler driver' '#endif' '#ifndef __aarch64__' '#error OpenSSL requires an AArch64 target' '#endif' | "$CC" -fsyntax-only -x c -
 
 valid_openssl() {
     local lib header
@@ -20,9 +26,6 @@ valid_openssl() {
     printf '%s\n' '#include <openssl/ssl.h>' 'int main(void) { SSL_CTX_free(SSL_CTX_new(TLS_client_method())); return 0; }' |
         "$CC" -x c - -o "$scratch/ssl-probe" -I"$DEPS_DIR/include" -L"$DEPS_DIR/lib" -lssl -lcrypto
 }
-
-scratch=$(mktemp -d)
-trap 'rm -rf -- "$scratch"' EXIT
 
 if valid_openssl; then
     echo '=== Reusing link-tested OHOS OpenSSL libraries ==='
@@ -39,7 +42,7 @@ cd "openssl-$version"
 unset CROSS_COMPILE CFLAGS CXXFLAGS CPPFLAGS LDFLAGS LD
 ./Configure linux-aarch64 --prefix="$DEPS_DIR" --libdir=lib --openssldir=/etc/ssl \
     shared no-asm no-tests no-docs no-legacy \
-    CC="$CC" CXX=/bin/clang++ AR="$AR" RANLIB="$RANLIB"
+    CC="$CC" CXX="$SDK/llvm/bin/clang++" AR="$AR" RANLIB="$RANLIB"
 
 make -j"$(nproc)" CC="$CC" AR="$AR" RANLIB="$RANLIB"
 make install_sw CC="$CC" AR="$AR" RANLIB="$RANLIB"
