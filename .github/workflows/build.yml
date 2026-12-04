@@ -176,6 +176,17 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Publish rolling release
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create latest python-3.14.6-ohos-arm64.tar.gz \
+            --title "Python 3.14.6 OHOS ARM64 (run #${{ github.run_number }})" \
+            --notes "Automated build. Includes _ssl/_hashlib (OpenSSL 3.5.9) and pip." \
+            --repo "$GITHUB_REPOSITORY" --latest
+
       - name: Auto-diagnose failure
         if: failure()
         run: |
