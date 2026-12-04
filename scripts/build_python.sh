@@ -15,13 +15,11 @@ if [ -f $PREFIX/bin/python3.14 ]; then
 fi
 
 cd $WORKDIR/deps 2>/dev/null || { mkdir -p $WORKDIR/deps && cd $WORKDIR/deps; }
-
 if [ ! -d Python-3.14.6 ]; then
     curl -fLO https://www.python.org/ftp/python/3.14.6/Python-3.14.6.tgz
     tar -zxf Python-3.14.6.tgz
     rm -rf Python-3.14.6.tgz
 fi
-
 cd Python-3.14.6
 
 FFI_INC=$(find $DEPS_DIR -name "ffi.h" -printf "%h\n" 2>/dev/null | head -1)
@@ -55,6 +53,11 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     ac_cv_file__dev_ptmx=yes \
     ac_cv_file__dev_ptc=no \
     ac_cv_buggy_getaddrinfo=no \
+    ac_cv_header_linux_can_h=no \
+    ac_cv_header_linux_can_bcm_h=no \
+    ac_cv_header_linux_can_j1939_h=no \
+    ac_cv_header_linux_can_raw_h=no \
+    ac_cv_header_netcan_can_h=no \
     LDFLAGS="-L$DEPS_DIR/lib -Wl,-rpath,'\$\$ORIGIN/../lib' -Wl,-rpath,'\$\$ORIGIN/../../../lib'" \
     CC=/bin/clang \
     CXX=/bin/clang++ \
