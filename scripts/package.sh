@@ -5,8 +5,24 @@ set -ex
 PREFIX=/opt/python-3.14.6-ohos-arm64
 WORKDIR=/home/runner/work/ohos-python-builder/ohos-python-builder
 SIGN_TOOL=/opt/ohos-sdk/linux/toolchains/lib/binary-sign-tool
+READELF=/opt/ohos-sdk/linux/native/llvm/bin/llvm-readelf
 
 cd $PREFIX
+
+# 全包校验：任何 ELF 都必须是 AArch64，防止宿主架构库混入产物
+bad_elfs=0
+while IFS= read -r -d '' f; do
+    if [ "$(head -c 4 "$f" 2>/dev/null)" = $'\x7fELF' ]; then
+        if ! LC_ALL=C "$READELF" -h "$f" 2>/dev/null | grep -Eq '^[[:space:]]*Machine:[[:space:]]+AArch64[[:space:]]*$'; then
+            echo "ERROR: non-AArch64 ELF in package: $f"
+            bad_elfs=$((bad_elfs+1))
+        fi
+    fi
+done < <(find . -type f -print0)
+if [ "$bad_elfs" -gt 0 ]; then
+    echo "ERROR: $bad_elfs non-AArch64 ELF files found, refusing to package" >&2
+    exit 1
+fi
 
 # Sign all ELF files
 find . -type f -exec sh -c '

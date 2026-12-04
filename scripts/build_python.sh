@@ -7,6 +7,7 @@ DEPS_DIR=/opt/deps
 WORKDIR=/home/runner/work/ohos-python-builder/ohos-python-builder
 PREFIX=/opt/python-3.14.6-ohos-arm64
 BUILD_PYTHON=${BUILD_PYTHON:-$(which python3)}
+READELF=/opt/ohos-sdk/linux/native/llvm/bin/llvm-readelf
 
 if [ -f $PREFIX/bin/python3.14 ] && [ -f $PREFIX/lib/python3.14/site-packages/pip/__main__.py ] &&
     compgen -G "$PREFIX/lib/python3.14/lib-dynload/_ssl*.so" >/dev/null &&
@@ -25,9 +26,8 @@ cd Python-3.14.6
 
 FFI_INC=$(find $DEPS_DIR -name "ffi.h" -printf "%h\n" 2>/dev/null | head -1)
 {
-    printf '%s\n' '*disabled*' _lzma _zstd
     if [ -z "$FFI_INC" ]; then
-        printf '%s\n' _ctypes _ctypes_test
+        printf '%s\n' '*disabled*' _ctypes _ctypes_test
     fi
 } > Modules/Setup.local
 if [ -n "$FFI_INC" ]; then
@@ -69,7 +69,7 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     AR=/bin/llvm-ar \
     RANLIB=/bin/llvm-ranlib \
     LD=/bin/ld.lld \
-    CFLAGS="$CFLAGS -DNO_GETTEXT -I$DEPS_DIR/include"
+    CFLAGS="-DNO_GETTEXT -I$DEPS_DIR/include"
 
 for mod in ssl hashlib; do
     if ! grep -qx "py_cv_module__${mod}=yes" config.log; then
@@ -98,7 +98,18 @@ sed -i 's/checksharedmods:/checksharedmods_disabled:/' Makefile.pre
 sed -i 's/checksharedmods:/checksharedmods_disabled:/' Makefile
 make -j$(nproc)
 make install
+
+# 只拷贝 AArch64 的依赖库，跳过任何宿主架构残留
 cp /opt/deps/lib/*.so* $PREFIX/lib/ 2>/dev/null || true
+for f in $PREFIX/lib/*.so*; do
+    [ -f "$f" ] || continue
+    if ! LC_ALL=C $READELF -h "$f" 2>/dev/null | grep -Eq '^[[:space:]]*Machine:[[:space:]]+AArch64[[:space:]]*$'; then
+        if LC_ALL=C $READELF -h "$f" >/dev/null 2>&1; then
+            echo "=== removing non-AArch64 lib from package: $f ==="
+            rm -f "$f"
+        fi
+    fi
+done
 
 pip_wheels=("$PWD"/Lib/ensurepip/_bundled/pip-*-py3-none-any.whl)
 [ "${#pip_wheels[@]}" -eq 1 ] && [ -f "${pip_wheels[0]}" ] || { echo 'ERROR: expected one bundled pip wheel' >&2; exit 1; }
