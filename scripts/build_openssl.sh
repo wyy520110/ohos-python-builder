@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Build OpenSSL for OHOS ARM64
 set -euxo pipefail
+exec > >(tee /tmp/py-build.log) 2>&1
 
 DEPS_DIR=/opt/deps
-WORKDIR=${GITHUB_WORKSPACE:-$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}
 SDK=/opt/ohos-sdk/linux/native
 CC=/bin/clang
 AR=$SDK/llvm/bin/llvm-ar
@@ -13,6 +13,7 @@ READELF=$SDK/llvm/bin/llvm-readelf
 valid_openssl() {
     local lib header
     for lib in ssl crypto; do
+        [ -f "$DEPS_DIR/lib/lib$lib.so" ] || return 1
         header=$(LC_ALL=C "$READELF" -h "$DEPS_DIR/lib/lib$lib.so") || return 1
         grep -Eq '^[[:space:]]*Machine:[[:space:]]+AArch64[[:space:]]*$' <<< "$header" || return 1
     done
@@ -35,7 +36,7 @@ curl -fLsS --retry 3 -o openssl.tar.gz "https://github.com/openssl/openssl/relea
 tar -xzf openssl.tar.gz
 cd "openssl-$version"
 
-unset CROSS_COMPILE
+unset CROSS_COMPILE CFLAGS CXXFLAGS CPPFLAGS LDFLAGS LD
 ./Configure linux-aarch64 --prefix="$DEPS_DIR" --libdir=lib --openssldir=/etc/ssl \
     shared no-asm no-tests no-docs no-legacy \
     CC="$CC" CXX=/bin/clang++ AR="$AR" RANLIB="$RANLIB"
