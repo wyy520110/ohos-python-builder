@@ -8,7 +8,6 @@ on:
       - 'diagnostics/**'
 
 permissions:
-  issues: write
   contents: write
 
 jobs:
@@ -18,131 +17,93 @@ jobs:
     steps:
       - name: Checkout build scripts
         uses: actions/checkout@v4
-
       - name: Install Python 3.14
         uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-
-      - name: Download previous deps
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: ohos-deps
-          path: /tmp/ohos-deps
-
-      - name: Restore deps from artifact
-        run: |
-          if [ -f /tmp/ohos-deps/deps.tar.gz ]; then
-            echo "=== Restoring deps from artifact ==="
-            sudo mkdir -p /opt/deps
-            sudo tar -xzf /tmp/ohos-deps/deps.tar.gz -C /opt/
-            echo "=== Restored ==="
-            ls /opt/deps/lib/*.so* 2>/dev/null | head -20
-          else
-            echo "=== No previous artifact, building from scratch ==="
-          fi
-
       - name: Setup SDK and compilers
         run: |
           set -ex
-          if [ -f /opt/ohos-sdk/linux/native/llvm/bin/clang ]; then
-            echo "=== SDK already cached, skipping download ==="
-          else
-            curl -fL -o ohos-sdk.tar.gz https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public_20260829.tar.gz
-            tar -zxf ohos-sdk.tar.gz
-            rm -rf ohos-sdk.tar.gz
+          sdk=/opt/ohos-sdk/linux/native
+          if [ ! -x "$sdk/llvm/bin/clang" ]; then
+            curl -fL --retry 3 -o ohos-sdk.tar.gz https://repo.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public_20260829.tar.gz
+            tar -xzf ohos-sdk.tar.gz
+            rm -f ohos-sdk.tar.gz
             cd ohos-sdk/linux
             unzip -q native-linux-x64-*.zip
             unzip -q toolchains-linux-x64-*.zip
-            rm -rf *.zip
+            rm -f *.zip
             cd -
             sudo mkdir -p /opt/ohos-sdk
             sudo cp -r ohos-sdk/linux /opt/ohos-sdk/linux
           fi
-          
-          echo '#!/bin/sh' | sudo tee /bin/clang
-          echo 'exec /opt/ohos-sdk/linux/native/llvm/bin/clang --target=aarch64-linux-ohos --sysroot=/opt/ohos-sdk/linux/native/sysroot "$@"' | sudo tee -a /bin/clang
-          sudo chmod 0755 /bin/clang
-          echo '#!/bin/sh' | sudo tee /bin/clang++
-          echo 'exec /opt/ohos-sdk/linux/native/llvm/bin/clang --target=aarch64-linux-ohos --sysroot=/opt/ohos-sdk/linux/native/sysroot "$@"' | sudo tee -a /bin/clang++
-          sudo chmod 0755 /bin/clang++
-          for tool in ld.lld llvm-ar llvm-ranlib llvm-nm llvm-objcopy llvm-objdump llvm-readelf llvm-strip llvm-addr2line llvm-cxxfilt llvm-size llvm-strings; do
-              echo '#!/bin/sh' | sudo tee /bin/$tool
-              echo "exec /opt/ohos-sdk/linux/native/llvm/bin/$tool \"\$@\"" | sudo tee -a /bin/$tool
-              sudo chmod 0755 /bin/$tool
+          for tool in clang clang++; do
+            printf '%s\n' '#!/bin/sh' "exec $sdk/llvm/bin/$tool --target=aarch64-linux-ohos --sysroot=$sdk/sysroot"' "$@"' | sudo tee "/bin/$tool"
+            sudo chmod 0755 "/bin/$tool"
           done
-          echo '#!/bin/sh' | sudo tee /bin/strip
-          echo 'exec /opt/ohos-sdk/linux/native/llvm/bin/llvm-strip "$@"' | sudo tee -a /bin/strip
+          for tool in ld.lld llvm-ar llvm-ranlib llvm-nm llvm-objcopy llvm-objdump llvm-readelf llvm-strip llvm-addr2line llvm-cxxfilt llvm-size llvm-strings; do
+            printf '%s\n' '#!/bin/sh' "exec $sdk/llvm/bin/$tool"' "$@"' | sudo tee "/bin/$tool"
+            sudo chmod 0755 "/bin/$tool"
+          done
+          printf '%s\n' '#!/bin/sh' "exec $sdk/llvm/bin/llvm-strip"' "$@"' | sudo tee /bin/strip
           sudo chmod 0755 /bin/strip
-
-      - name: Purge incompatible deps libs
-        run: sudo -E bash scripts/purge_incompatible_libs.sh
+          sudo mkdir -p /opt/deps
 
       - name: Set environment
         run: |
-          echo "CFLAGS=-fPIC -std=gnu11 -D__aarch64__ -D__ARM_ARCH=8 -D__ARM_ARCH_8A__" >> $GITHUB_ENV
-          echo "CPPFLAGS=-I/opt/deps/include -D__MUSL__" >> $GITHUB_ENV
-          echo "LDFLAGS=-L/opt/deps/lib" >> $GITHUB_ENV
-          echo "CC=/bin/clang" >> $GITHUB_ENV
-          echo "CXX=/bin/clang++" >> $GITHUB_ENV
-          echo "AR=/bin/llvm-ar" >> $GITHUB_ENV
-          echo "RANLIB=/bin/llvm-ranlib" >> $GITHUB_ENV
-          echo "LD=/bin/ld.lld" >> $GITHUB_ENV
-          echo "STRIP=/bin/strip" >> $GITHUB_ENV
-          echo "CHOST=aarch64-linux-gnu" >> $GITHUB_ENV
-          echo "BUILD_PYTHON=$(which python3)" >> $GITHUB_ENV
+          {
+            echo 'CFLAGS=-fPIC -std=gnu11 -D__aarch64__ -D__ARM_ARCH=8 -D__ARM_ARCH_8A__'
+            echo 'CPPFLAGS=-I/opt/deps/include -D__MUSL__'
+            echo 'LDFLAGS=-L/opt/deps/lib'
+            echo 'CC=/bin/clang'
+            echo 'CXX=/bin/clang++'
+            echo 'AR=/bin/llvm-ar'
+            echo 'RANLIB=/bin/llvm-ranlib'
+            echo 'LD=/bin/ld.lld'
+            echo 'STRIP=/bin/strip'
+            echo 'CHOST=aarch64-linux-gnu'
+            echo "BUILD_PYTHON=$(command -v python3)"
+          } >> "$GITHUB_ENV"
 
       - name: Build sqlite
         id: sqlite
         continue-on-error: true
         run: sudo -E bash scripts/build_sqlite.sh
-
       - name: Build OpenSSL
         id: openssl
-        continue-on-error: true
         run: sudo -E bash scripts/build_openssl.sh
-
       - name: Build zlib
         id: zlib
         continue-on-error: true
         run: sudo -E bash scripts/build_zlib.sh
-
       - name: Build libffi
         id: libffi
         continue-on-error: true
         run: sudo -E bash scripts/build_libffi.sh
-
       - name: Build libuuid
         id: libuuid
         continue-on-error: true
         run: sudo -E bash scripts/build_libuuid.sh
-
       - name: Build liblzma (xz)
         id: xz
         continue-on-error: true
         run: sudo -E bash scripts/build_xz.sh
-
       - name: Build bzip2
         id: bzip2
         continue-on-error: true
         run: sudo -E bash scripts/build_bzip2.sh
-
       - name: Build zstd
         id: zstd
         continue-on-error: true
         run: sudo -E bash scripts/build_zstd.sh
-
       - name: Build ncurses
         id: ncurses
         continue-on-error: true
         run: sudo -E bash scripts/build_ncurses.sh
-
       - name: Build readline
         id: readline
         continue-on-error: true
         run: sudo -E bash scripts/build_readline.sh
-
       - name: Build gdbm
         id: gdbm
         continue-on-error: true
@@ -152,99 +113,89 @@ jobs:
         id: python
         run: sudo -E bash scripts/build_python.sh
 
-      # === Auto-diagnose: commit diagnostics/LAST.md to main (paths-ignore prevents re-trigger) ===
-      - name: Auto-diagnose python failure
-        if: failure() && steps.python.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Package
+        id: package
+        shell: bash
+        run: |
+          {
+            prefix=/opt/python-3.14.6-ohos-arm64
+            readelf=/opt/ohos-sdk/linux/native/llvm/bin/llvm-readelf
+            shopt -s nullglob
+            for required in bin/python3.14 lib/python3.14/site-packages/pip/__main__.py; do
+              if [[ ! -f "$prefix/$required" ]]; then
+                echo "ERROR: missing $required"
+                exit 1
+              fi
+            done
+            modules=$prefix/lib/python3.14/lib-dynload
+            for module in _ssl _hashlib zlib; do
+              files=("$modules/$module".*.so)
+              if (( ${#files[@]} == 0 )); then
+                echo "ERROR: missing required extension $module"
+                exit 1
+              fi
+            done
+            queue=("$prefix/bin/python3.14" "$modules"/*.so)
+            declare -A checked
+            for ((i=0; i<${#queue[@]}; i++)); do
+              elf=${queue[i]}
+              [[ ! ${checked[$elf]+x} ]] || continue
+              checked[$elf]=1
+              header=$("$readelf" -h "$elf")
+              if ! grep -Eq 'Machine:[[:space:]]+AArch64[[:space:]]*$' <<< "$header"; then
+                echo "ERROR: not an AArch64 ELF: $elf"
+                exit 1
+              fi
+              dynamic=$("$readelf" -d "$elf")
+              while IFS= read -r lib; do
+                if [[ -f "$prefix/lib/$lib" ]]; then
+                  queue+=("$prefix/lib/$lib")
+                elif [[ $lib =~ ^lib(python[0-9.]*|ssl|crypto|z|ffi|uuid|lzma|bz2|zstd|ncursesw?|tinfo|panelw?|readline|gdbm(_compat)?|sqlite3)[.]so($|[.]) ]]; then
+                  echo "ERROR: $(basename "$elf") requires missing library $lib"
+                  exit 1
+                fi
+              done < <(awk -F '[][]' '/[(]NEEDED[)]/{print $2}' <<< "$dynamic")
+            done
+            sudo -E bash scripts/package.sh
+            test -s python-3.14.6-ohos-arm64.tar.gz
+          } 2>&1 | tee /tmp/py-package.log
+
+      - name: Upload final artifact
+        id: final
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-ohos-shared
+          path: python-3.14.6-ohos-arm64.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Auto-diagnose failure
+        if: failure()
         run: |
           mkdir -p diagnostics
           {
             echo "# Python build failure diagnostics (run ${{ github.run_number }})"
-            echo ""
             echo "Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo "Commit: ${{ github.sha }}"
-            echo ""
-            echo "## py-build.log tail (250 lines)"
-            echo '```'
-            sudo tail -250 /tmp/py-build.log 2>/dev/null || echo "(no py-build.log)"
-            echo '```'
-            echo ""
-            echo "## config.log tail (80 lines)"
-            echo '```'
-            sudo find /home/runner/work -name config.log -exec tail -80 {} \; 2>/dev/null || echo "(no config.log)"
-            echo '```'
+            echo "OpenSSL: ${{ steps.openssl.outcome }}; zlib: ${{ steps.zlib.outcome }}; Python: ${{ steps.python.outcome }}; Package: ${{ steps.package.outcome }}; Upload: ${{ steps.final.outcome }}"
+            for log in /tmp/py-build.log /tmp/py-package.log; do
+              if [[ -f "$log" ]]; then
+                echo "## $log"
+                tail -150 "$log"
+              fi
+            done
           } > diagnostics/LAST.md
-          git config user.name "ci-diag-bot"
-          git config user.email "actions@github.com"
           git add diagnostics/LAST.md
-          git commit -m "diag: run ${{ github.run_number }} (paths-ignored, no re-trigger)"
+          git -c user.name=ci-diag-bot -c user.email=actions@github.com commit -m "diag: run ${{ github.run_number }}"
           git push origin HEAD:main
 
       - name: Pack deps for artifact
         if: always()
-        run: |
-          sudo chmod -R a+rX /opt/deps 2>/dev/null || true
-          cd /opt
-          tar -czf /tmp/deps.tar.gz deps/
-          ls -lh /tmp/deps.tar.gz
-
+        run: sudo tar -czf /tmp/deps.tar.gz -C /opt deps
       - name: Upload deps artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ohos-deps
           path: /tmp/deps.tar.gz
-          retention-days: 30
-
-      - name: Check results
-        if: always()
-        run: |
-          echo "=== Build Results ==="
-          echo "OpenSSL: ${{ steps.openssl.outcome }}"
-          echo "zlib: ${{ steps.zlib.outcome }}"
-          echo "libffi: ${{ steps.libffi.outcome }}"
-          echo "libuuid: ${{ steps.libuuid.outcome }}"
-          echo "xz: ${{ steps.xz.outcome }}"
-          echo "bzip2: ${{ steps.bzip2.outcome }}"
-          echo "zstd: ${{ steps.zstd.outcome }}"
-          echo "ncurses: ${{ steps.ncurses.outcome }}"
-          echo "readline: ${{ steps.readline.outcome }}"
-          echo "gdbm: ${{ steps.gdbm.outcome }}"
-          echo "sqlite: ${{ steps.sqlite.outcome }}"
-          echo "Python: ${{ steps.python.outcome }}"
-          echo ""
-          echo "=== Deps check ==="
-          ls -la /opt/deps/lib/*.so* 2>/dev/null || echo "No deps libs"
-          ls -la /opt/python-3.14.6-ohos-arm64/bin/python3* 2>/dev/null || echo "No python binary"
-          echo ""
-          echo "=== _ssl module check ==="
-          ls -la /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_ssl* 2>/dev/null || echo "MISSING _ssl module!"
-          ls -la /opt/python-3.14.6-ohos-arm64/lib/python3.14/lib-dynload/_hashlib* 2>/dev/null || echo "MISSING _hashlib module!"
-
-      - name: Package
-        if: always()
-        run: |
-          if [ ! -f /opt/python-3.14.6-ohos-arm64/bin/python3.14 ]; then
-            echo "Python not built, skipping package"
-            exit 0
-          fi
-          MISSING=""
-          for lib in libssl.so libz.so libffi.so libuuid.so liblzma.so libbz2.so libzstd.so libncursesw.so libreadline.so libgdbm.so libsqlite3.so; do
-            if [ ! -f /opt/deps/lib/$lib ]; then
-              MISSING="$MISSING $lib"
-            fi
-          done
-          if [ -n "$MISSING" ]; then
-            echo "Missing:$MISSING"
-            exit 0
-          fi
-          sudo -E bash scripts/package.sh
-
-      - name: Upload final artifact
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: python-ohos-shared
-          path: python-3.14.6-ohos-arm64.tar.gz
           retention-days: 30
