@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Build CPython 3.14.6 for OHOS ARM64
 set -ex
-
 exec > >(tee /tmp/py-build.log) 2>&1
 
 DEPS_DIR=/opt/deps
@@ -9,7 +8,9 @@ WORKDIR=/home/runner/work/ohos-python-builder/ohos-python-builder
 PREFIX=/opt/python-3.14.6-ohos-arm64
 BUILD_PYTHON=${BUILD_PYTHON:-$(which python3)}
 
-if [ -f $PREFIX/bin/python3.14 ]; then
+if [ -f $PREFIX/bin/python3.14 ] && [ -f $PREFIX/lib/python3.14/site-packages/pip/__main__.py ] &&
+    compgen -G "$PREFIX/lib/python3.14/lib-dynload/_ssl*.so" >/dev/null &&
+    compgen -G "$PREFIX/lib/python3.14/lib-dynload/_hashlib*.so" >/dev/null; then
     echo "=== Python already built, skipping ==="
     exit 0
 fi
@@ -45,6 +46,7 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     --host=aarch64-linux-gnu \
     --prefix=$PREFIX \
     --with-openssl=$DEPS_DIR \
+    --without-ensurepip \
     --disable-ipv6 \
     --with-readline=readline \
     --with-dbmliborder=gdbm \
@@ -87,7 +89,7 @@ static inline char *dgettext(const char *d, const char *s) { return (char*)s; }
 static inline char *dcgettext(const char *d, const char *s, int c) { return (char*)s; }
 static inline char *ngettext(const char *s, const char *p, unsigned long n) { return (char*)(n==1?s:p); }
 static inline char *dngettext(const char *d, const char *s, const char *p, unsigned long n) { return (char*)(n==1?s:p); }
-static inline char *bind_textdomain_codeset(const char *d, const char *c) { return (char*)d; }
+static inline char *bind_textdomain_codeset(const char *d, const char *c) { return (char*)c; }
 #endif
 EOF
 sed -i '1i\#include "/tmp/gettext_stubs.h"' Modules/_localemodule.c
@@ -98,6 +100,19 @@ make -j$(nproc)
 make install
 cp /opt/deps/lib/*.so* $PREFIX/lib/ 2>/dev/null || true
 
+pip_wheels=("$PWD"/Lib/ensurepip/_bundled/pip-*-py3-none-any.whl)
+[ "${#pip_wheels[@]}" -eq 1 ] && [ -f "${pip_wheels[0]}" ] || { echo 'ERROR: expected one bundled pip wheel' >&2; exit 1; }
+"$BUILD_PYTHON" -I - "${pip_wheels[0]}" "$PREFIX/lib/python3.14/site-packages" << 'PY'
+import runpy
+import sys
+
+wheel, target = sys.argv[1:]
+sys.path.insert(0, wheel)
+sys.argv = ['pip', '--isolated', 'install', '--no-index', '--no-deps',
+            '--ignore-installed', '--no-compile', '--target', target, wheel]
+runpy.run_module('pip', run_name='__main__', alter_sys=True)
+PY
+test -f "$PREFIX/lib/python3.14/site-packages/pip/__main__.py"
 ls -la $PREFIX/lib/python3.14/lib-dynload/_ssl*.so
 ls -la $PREFIX/lib/python3.14/lib-dynload/_hashlib*.so
 echo "=== Python build complete ==="
