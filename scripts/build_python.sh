@@ -58,6 +58,9 @@ echo "PLATFORM_TRIPLET=aarch64-linux-musl" > Misc/platform_triplet.c
     ac_cv_header_linux_can_j1939_h=no \
     ac_cv_header_linux_can_raw_h=no \
     ac_cv_header_netcan_can_h=no \
+    ac_cv_header_linux_netfilter_ipv4_h=no \
+    ac_cv_can_raw_fd_frames=no \
+    ac_cv_can_raw_join_filters=no \
     LDFLAGS="-L$DEPS_DIR/lib -Wl,-rpath,'\$\$ORIGIN/../lib' -Wl,-rpath,'\$\$ORIGIN/../../../lib'" \
     CC=/bin/clang \
     CXX=/bin/clang++ \
@@ -84,14 +87,13 @@ static inline char *dgettext(const char *d, const char *s) { return (char*)s; }
 static inline char *dcgettext(const char *d, const char *s, int c) { return (char*)s; }
 static inline char *ngettext(const char *s, const char *p, unsigned long n) { return (char*)(n==1?s:p); }
 static inline char *dngettext(const char *d, const char *s, const char *p, unsigned long n) { return (char*)(n==1?s:p); }
-static inline char *bind_textdomain_codeset(const char *d, const char *c) { return (char*)c; }
+static inline char *bind_textdomain_codeset(const char *d, const char *c) { return (char*)d; }
 #endif
 EOF
 sed -i '1i\#include "/tmp/gettext_stubs.h"' Modules/_localemodule.c
 
 sed -i 's/checksharedmods:/checksharedmods_disabled:/' Makefile.pre
 sed -i 's/checksharedmods:/checksharedmods_disabled:/' Makefile
-
 make -j$(nproc)
 make install
 cp /opt/deps/lib/*.so* $PREFIX/lib/ 2>/dev/null || true
