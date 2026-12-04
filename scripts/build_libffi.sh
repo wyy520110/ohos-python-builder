@@ -1,27 +1,42 @@
 #!/usr/bin/env bash
 # Build libffi for OHOS ARM64
-set -ex
+set -euxo pipefail
 
 DEPS_DIR=/opt/deps
-WORKDIR=/home/runner/work/ohos-python-builder/ohos-python-builder
+WORKDIR=${GITHUB_WORKSPACE:-/home/runner/work/ohos-python-builder/ohos-python-builder}
+SDK=/opt/ohos-sdk/linux/native
+CC=/bin/clang
+AR=$SDK/llvm/bin/llvm-ar
+RANLIB=$SDK/llvm/bin/llvm-ranlib
+READELF=$SDK/llvm/bin/llvm-readelf
 
-if [ -f $DEPS_DIR/lib/libffi.so ]; then
-    echo "=== libffi already built, skipping ==="
+arch_ok() {
+    for f in "$@"; do
+        [ -f "$f" ] || return 1
+        LC_ALL=C "$READELF" -h "$f" 2>/dev/null | grep -Eq '^[[:space:]]*Machine:[[:space:]]+AArch64[[:space:]]*$' || return 1
+    done
+}
+
+if arch_ok "$DEPS_DIR"/lib/libffi.so*; then
+    echo '=== libffi AArch64 already built, skipping ==='
     exit 0
 fi
+rm -f "$DEPS_DIR"/lib/libffi.so* "$DEPS_DIR"/lib/libffi.a
 
-cd $WORKDIR/deps 2>/dev/null || { mkdir -p $WORKDIR/deps && cd $WORKDIR/deps; }
-
+cd "$WORKDIR"
+mkdir -p deps && cd deps
 if [ ! -d libffi-3.5.2 ]; then
-    curl -fLO https://github.com/libffi/libffi/releases/download/v3.5.2/libffi-3.5.2.tar.gz
-    tar -zxf libffi-3.5.2.tar.gz
-    rm -rf libffi-3.5.2.tar.gz
+    curl -fL --retry 3 -o libffi-3.5.2.tar.gz https://github.com/libffi/libffi/releases/download/v3.5.2/libffi-3.5.2.tar.gz
+    tar -xzf libffi-3.5.2.tar.gz
+    rm -f libffi-3.5.2.tar.gz
 fi
 
 cd libffi-3.5.2
-# [2026-12-03] Explicit cross CC/AR (see build_gdbm.sh note)
-./configure --host=aarch64-linux-gnu --build=x86_64-linux-gnu --prefix=$DEPS_DIR CC="$CC" CXX="$CXX" AR="$AR" RANLIB="$RANLIB" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS"
-make -j$(nproc)
+make distclean >/dev/null 2>&1 || true
+./configure --host=aarch64-linux-gnu --build=x86_64-linux-gnu --prefix="$DEPS_DIR" \
+    CC="$CC" AR="$AR" RANLIB="$RANLIB" CFLAGS='-fPIC'
+make -j"$(nproc)"
 make install
 
-echo "=== libffi build complete ==="
+arch_ok "$DEPS_DIR"/lib/libffi.so* || { echo 'ERROR: libffi is not AArch64' >&2; exit 1; }
+echo '=== libffi AArch64 build complete ==='
